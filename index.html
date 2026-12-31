@@ -1,0 +1,4489 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>VETLINK APP — Connecting Pets to Better Healthcare.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --navy: #102846;
+        --deep-navy: #0b1d33;
+        --cyan: #13bdeb;
+        --light-cyan: #e7f8fd;
+        --white: #ffffff;
+        --bg: #f5f8fc;
+        --outer-bg: #eaf0f7;
+        --text-main: #102846;
+        --text-muted: #64748b;
+        --border: #e2eaf4;
+        --success: #10b981;
+        --success-bg: #ecfdf5;
+        --warning: #f59e0b;
+        --warning-bg: #fffbeb;
+        --danger: #ef4444;
+        --danger-bg: #fef2f2;
+        --purple: #6366f1;
+        --purple-bg: #eef2ff;
+        --radius-sm: 12px;
+        --radius-md: 16px;
+        --radius-lg: 20px;
+        --radius-xl: 24px;
+        --shadow-xs: 0 2px 8px rgba(16, 40, 70, 0.04);
+        --shadow-sm: 0 6px 18px rgba(16, 40, 70, 0.06);
+        --shadow-md: 0 12px 30px rgba(16, 40, 70, 0.1);
+        --shadow-shell: 0 0 40px rgba(16, 40, 70, 0.08);
+        --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+        --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      /* Reset & Total Scrollbar Hiding */
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        -webkit-tap-highlight-color: transparent;
+        scrollbar-width: none !important;
+        -ms-overflow-style: none !important;
+      }
+
+      *::-webkit-scrollbar {
+        display: none !important;
+        width: 0 !important;
+        height: 0 !important;
+      }
+
+      html,
+      body {
+        height: 100%;
+        width: 100%;
+        font-family:
+          "Plus Jakarta Sans",
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+        background-color: var(--outer-bg);
+        color: var(--text-main);
+        overflow: hidden;
+        line-height: 1.45;
+        font-size: 14px;
+      }
+
+      /* Pure Vertical Portrait Container (NO Phone Frame, NO Notch, NO Bezel) */
+      .viewport-wrapper {
+        width: 100%;
+        height: 100dvh;
+        display: flex;
+        justify-content: center;
+        background: var(--outer-bg);
+        overflow: hidden;
+      }
+
+      .app-shell {
+        position: relative;
+        width: 100%;
+        max-width: 430px;
+        height: 100dvh;
+        min-height: 100dvh;
+        margin: 0 auto;
+        background-color: var(--bg);
+        box-shadow: var(--shadow-shell);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+
+      @media (max-width: 480px) {
+        .viewport-wrapper {
+          background: var(--bg);
+        }
+        .app-shell {
+          max-width: 100vw;
+          box-shadow: none;
+        }
+      }
+
+      /* Animated Splash Screen */
+      .splash-screen {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          160deg,
+          var(--navy) 0%,
+          var(--deep-navy) 100%
+        );
+        z-index: 200;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        color: var(--white);
+        transition:
+          opacity 0.4s var(--ease-out),
+          transform 0.4s var(--ease-out);
+      }
+
+      .splash-screen.hide {
+        opacity: 0;
+        transform: scale(1.04);
+        pointer-events: none;
+      }
+
+      .splash-logo {
+        width: 82px;
+        height: 82px;
+        border-radius: 26px;
+        background: linear-gradient(135deg, var(--cyan), #0ea5e9);
+        color: var(--deep-navy);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 0 0 0 rgba(19, 189, 235, 0.45);
+        animation:
+          splashPulse 1.2s infinite var(--ease-out),
+          popIn 0.5s var(--ease-spring);
+      }
+
+      .splash-title {
+        margin-top: 18px;
+        font-size: 26px;
+        font-weight: 800;
+        letter-spacing: 1.2px;
+        animation: fadeUp 0.45s var(--ease-out) 0.1s both;
+      }
+
+      .splash-sub {
+        margin-top: 4px;
+        font-size: 12.5px;
+        color: #a8c6e5;
+        font-weight: 500;
+        animation: fadeUp 0.45s var(--ease-out) 0.2s both;
+      }
+
+      .splash-bar {
+        margin-top: 24px;
+        width: 110px;
+        height: 4px;
+        border-radius: 99px;
+        background: rgba(255, 255, 255, 0.14);
+        overflow: hidden;
+      }
+
+      .splash-bar-fill {
+        height: 100%;
+        width: 0%;
+        background: var(--cyan);
+        border-radius: 99px;
+        animation: loadBar 0.95s var(--ease-out) forwards;
+      }
+
+      /* Global Touch Ripple */
+      .ripple-target {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .ripple-wave {
+        position: absolute;
+        border-radius: 50%;
+        transform: scale(0);
+        background: rgba(19, 189, 235, 0.24);
+        animation: rippleAnim 0.5s var(--ease-out);
+        pointer-events: none;
+      }
+
+      .btn-primary .ripple-wave,
+      .btn-cyan .ripple-wave,
+      .btn-success .ripple-wave {
+        background: rgba(255, 255, 255, 0.3);
+      }
+
+      /* Top App Header */
+      .app-header {
+        height: 62px;
+        min-height: 62px;
+        background: var(--navy);
+        color: var(--white);
+        padding: 0 18px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        z-index: 20;
+        flex-shrink: 0;
+      }
+
+      .header-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .brand-mark {
+        width: 36px;
+        height: 36px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, var(--cyan), #0ea5e9);
+        color: var(--deep-navy);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        box-shadow: 0 4px 12px rgba(19, 189, 235, 0.28);
+      }
+
+      .header-title-group h1 {
+        font-size: 16px;
+        font-weight: 800;
+        letter-spacing: 0.4px;
+        line-height: 1.1;
+      }
+
+      .header-title-group span {
+        font-size: 11px;
+        color: #b4cce6;
+        display: block;
+      }
+
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+      }
+
+      .icon-btn {
+        position: relative;
+        width: 38px;
+        height: 38px;
+        border-radius: 13px;
+        border: none;
+        background: rgba(255, 255, 255, 0.12);
+        color: var(--white);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition:
+          transform 0.18s var(--ease-spring),
+          background 0.2s;
+        font-family: inherit;
+        font-weight: 800;
+        font-size: 13px;
+      }
+
+      .icon-btn:active {
+        transform: scale(0.92);
+      }
+      .icon-btn .notif-dot {
+        position: absolute;
+        top: 7px;
+        right: 8px;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--cyan);
+        border: 1.5px solid var(--navy);
+      }
+
+      /* Main Scrollable Content (Invisible Scrollbar) */
+      .app-main {
+        flex: 1;
+        overflow-y: auto;
+        overflow-x: hidden;
+        scroll-behavior: smooth;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 24px;
+      }
+
+      .page-pad {
+        padding: 16px;
+      }
+
+      .screen-enter {
+        animation: screenFadeUp 0.32s var(--ease-out) both;
+      }
+
+      .stagger-card {
+        animation: fadeUp 0.35s var(--ease-out) both;
+      }
+      .stagger-card:nth-child(1) {
+        animation-delay: 0.03s;
+      }
+      .stagger-card:nth-child(2) {
+        animation-delay: 0.07s;
+      }
+      .stagger-card:nth-child(3) {
+        animation-delay: 0.11s;
+      }
+      .stagger-card:nth-child(4) {
+        animation-delay: 0.15s;
+      }
+      .stagger-card:nth-child(5) {
+        animation-delay: 0.19s;
+      }
+
+      /* Curved Startup Hero */
+      .hero-curved {
+        background: linear-gradient(
+          160deg,
+          var(--navy) 0%,
+          var(--deep-navy) 100%
+        );
+        color: var(--white);
+        padding: 10px 18px 46px;
+        border-bottom-left-radius: 28px;
+        border-bottom-right-radius: 28px;
+      }
+
+      .hero-curved h2 {
+        font-size: 18px;
+        font-weight: 800;
+        line-height: 1.25;
+      }
+      .hero-curved p {
+        font-size: 12px;
+        color: #bdd4ec;
+        margin-top: 2px;
+      }
+
+      .floating-overlap {
+        margin: -30px 16px 14px;
+        position: relative;
+        z-index: 5;
+      }
+
+      /* Bottom Navigation */
+      .bottom-nav {
+        height: 70px;
+        min-height: 70px;
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(14px);
+        border-top: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+        padding: 6px 6px 8px;
+        z-index: 20;
+        flex-shrink: 0;
+      }
+
+      .nav-item {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        border: none;
+        background: transparent;
+        color: var(--text-muted);
+        font-family: inherit;
+        font-size: 10.5px;
+        font-weight: 600;
+        cursor: pointer;
+        padding: 4px 2px;
+        border-radius: 14px;
+        transition:
+          color 0.2s,
+          transform 0.18s var(--ease-spring);
+      }
+
+      .nav-item:active {
+        transform: scale(0.92);
+      }
+      .nav-item svg {
+        width: 21px;
+        height: 21px;
+        stroke-width: 2;
+      }
+
+      .nav-icon-wrap {
+        width: 44px;
+        height: 30px;
+        border-radius: 99px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition:
+          background 0.25s var(--ease-out),
+          color 0.25s;
+      }
+
+      .nav-item.active {
+        color: var(--navy);
+        font-weight: 700;
+      }
+      .nav-item.active .nav-icon-wrap {
+        background: var(--light-cyan);
+        color: var(--cyan);
+        animation: navBounce 0.4s var(--ease-spring);
+      }
+
+      /* Auth Screen */
+      .auth-screen {
+        flex: 1;
+        overflow-y: auto;
+        overflow-x: hidden;
+        background: var(--bg);
+        display: flex;
+        flex-direction: column;
+      }
+
+      .auth-hero {
+        background: linear-gradient(
+          160deg,
+          var(--navy) 0%,
+          var(--deep-navy) 100%
+        );
+        color: var(--white);
+        padding: 34px 22px 28px;
+        border-bottom-left-radius: 30px;
+        border-bottom-right-radius: 30px;
+        text-align: center;
+      }
+
+      .auth-logo {
+        width: 58px;
+        height: 58px;
+        border-radius: 18px;
+        background: linear-gradient(135deg, var(--cyan), #0ea5e9);
+        color: var(--deep-navy);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 12px;
+        box-shadow: 0 10px 24px rgba(19, 189, 235, 0.3);
+      }
+
+      .auth-hero h1 {
+        font-size: 24px;
+        font-weight: 800;
+        letter-spacing: 0.6px;
+      }
+      .auth-hero p {
+        font-size: 12.5px;
+        color: #bdd4ec;
+        margin-top: 4px;
+      }
+
+      .auth-collab-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 12px;
+        padding: 5px 12px;
+        border-radius: 99px;
+        background: rgba(19, 189, 235, 0.16);
+        border: 1px solid rgba(19, 189, 235, 0.32);
+        color: #d8f5fd;
+        font-size: 11px;
+        font-weight: 700;
+      }
+
+      .auth-body {
+        padding: 18px 16px 28px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      /* Segmented Control */
+      .segmented-control {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        background: #e5edf6;
+        padding: 4px;
+        border-radius: 14px;
+        gap: 4px;
+      }
+
+      .segmented-btn {
+        border: none;
+        background: transparent;
+        padding: 10px 8px;
+        border-radius: 10px;
+        font-family: inherit;
+        font-size: 12.5px;
+        font-weight: 700;
+        color: var(--text-muted);
+        cursor: pointer;
+        transition: all 0.2s var(--ease-out);
+      }
+
+      .segmented-btn.active {
+        color: var(--navy);
+        background: var(--white);
+        box-shadow: var(--shadow-xs);
+      }
+
+      /* Role Selector Cards */
+      .role-cards {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-bottom: 12px;
+      }
+
+      .role-card {
+        border: 1.5px solid var(--border);
+        background: var(--white);
+        border-radius: 14px;
+        padding: 12px 10px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.2s var(--ease-out);
+        font-family: inherit;
+      }
+
+      .role-card.active {
+        border-color: var(--cyan);
+        background: var(--light-cyan);
+        box-shadow: 0 4px 12px rgba(19, 189, 235, 0.14);
+      }
+
+      .role-card-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 11px;
+        background: var(--bg);
+        color: var(--navy);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 6px;
+      }
+
+      .role-card.active .role-card-icon {
+        background: var(--navy);
+        color: var(--cyan);
+      }
+
+      .role-card-title {
+        font-size: 12px;
+        font-weight: 800;
+        color: var(--navy);
+      }
+      .role-card-sub {
+        font-size: 10.5px;
+        color: var(--text-muted);
+        margin-top: 2px;
+      }
+
+      /* Cards & Sections */
+      .card {
+        background: var(--white);
+        border-radius: var(--radius-lg);
+        padding: 16px;
+        box-shadow: var(--shadow-sm);
+        border: 1px solid rgba(226, 234, 244, 0.85);
+        margin-bottom: 14px;
+        transition:
+          transform 0.18s var(--ease-spring),
+          box-shadow 0.2s;
+      }
+
+      .card-clickable {
+        cursor: pointer;
+      }
+      .card-clickable:active {
+        transform: scale(0.98);
+      }
+      .card-tight {
+        padding: 12px 14px;
+      }
+
+      .section-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin: 18px 0 10px;
+      }
+
+      .section-header:first-child {
+        margin-top: 2px;
+      }
+      .section-title {
+        font-size: 15px;
+        font-weight: 800;
+        color: var(--navy);
+      }
+      .section-link {
+        border: none;
+        background: transparent;
+        color: var(--cyan);
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        padding: 4px 6px;
+        border-radius: 8px;
+      }
+
+      /* Buttons */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        padding: 12px 16px;
+        border-radius: var(--radius-md);
+        border: none;
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        transition:
+          transform 0.16s var(--ease-spring),
+          background 0.2s,
+          opacity 0.2s;
+      }
+
+      .btn:active {
+        transform: scale(0.97);
+      }
+      .btn:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+      }
+      .btn-block {
+        width: 100%;
+      }
+      .btn-sm {
+        padding: 8px 12px;
+        font-size: 12px;
+        border-radius: 11px;
+      }
+      .btn-primary {
+        background: var(--navy);
+        color: var(--white);
+      }
+      .btn-primary:hover {
+        background: var(--deep-navy);
+      }
+      .btn-cyan {
+        background: var(--cyan);
+        color: var(--deep-navy);
+      }
+      .btn-light {
+        background: var(--light-cyan);
+        color: var(--navy);
+      }
+      .btn-outline {
+        background: var(--white);
+        color: var(--navy);
+        border: 1.5px solid var(--border);
+      }
+      .btn-danger {
+        background: var(--danger-bg);
+        color: var(--danger);
+      }
+      .btn-success {
+        background: var(--success);
+        color: var(--white);
+      }
+
+      .btn-spinner {
+        width: 15px;
+        height: 15px;
+        border: 2px solid rgba(255, 255, 255, 0.35);
+        border-top-color: currentColor;
+        border-radius: 50%;
+        animation: spin360 0.7s linear infinite;
+      }
+
+      /* Forms */
+      .form-group {
+        margin-bottom: 12px;
+      }
+      .form-label {
+        display: block;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--navy);
+        margin-bottom: 5px;
+      }
+      .form-control {
+        width: 100%;
+        padding: 11px 13px;
+        border-radius: 13px;
+        border: 1.5px solid var(--border);
+        background: var(--white);
+        font-family: inherit;
+        font-size: 13px;
+        color: var(--text-main);
+        outline: none;
+        transition:
+          border-color 0.2s,
+          box-shadow 0.2s;
+      }
+      .form-control:focus {
+        border-color: var(--cyan);
+        box-shadow: 0 0 0 3px rgba(19, 189, 235, 0.14);
+      }
+      textarea.form-control {
+        resize: vertical;
+        min-height: 76px;
+      }
+
+      .search-box {
+        position: relative;
+        display: flex;
+        align-items: center;
+      }
+      .search-box svg {
+        position: absolute;
+        left: 13px;
+        color: var(--text-muted);
+        width: 18px;
+        height: 18px;
+        pointer-events: none;
+      }
+      .search-box input {
+        padding-left: 40px;
+      }
+
+      /* Avatars */
+      .avatar-wrap {
+        position: relative;
+        display: inline-flex;
+        flex-shrink: 0;
+      }
+      .avatar {
+        width: 52px;
+        height: 52px;
+        border-radius: 17px;
+        background: var(--light-cyan);
+        color: var(--navy);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+        font-size: 16px;
+        overflow: hidden;
+        flex-shrink: 0;
+        border: 2px solid var(--white);
+        box-shadow: var(--shadow-xs);
+      }
+      .avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        cursor: pointer;
+      }
+      .avatar-sm {
+        width: 40px;
+        height: 40px;
+        border-radius: 13px;
+        font-size: 13px;
+      }
+      .avatar-lg {
+        width: 72px;
+        height: 72px;
+        border-radius: 22px;
+        font-size: 22px;
+      }
+      .avatar-navy {
+        background: var(--navy);
+        color: var(--white);
+      }
+
+      .verified-dot {
+        position: absolute;
+        bottom: -3px;
+        right: -3px;
+        width: 19px;
+        height: 19px;
+        border-radius: 50%;
+        background: var(--cyan);
+        color: var(--deep-navy);
+        border: 2px solid var(--white);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .avatar-cam-btn {
+        position: absolute;
+        right: -5px;
+        bottom: -5px;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: var(--cyan);
+        color: var(--deep-navy);
+        border: 2.5px solid var(--white);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        box-shadow: var(--shadow-sm);
+      }
+
+      /* Academic Chips */
+      .academic-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+        margin: 5px 0 7px;
+      }
+      .chip-nim {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 3px 8px;
+        border-radius: 8px;
+        background: var(--light-cyan);
+        color: var(--navy);
+        font-size: 10.5px;
+        font-weight: 700;
+      }
+      .chip-univ {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 3px 8px;
+        border-radius: 8px;
+        background: #edf2f8;
+        color: var(--deep-navy);
+        font-size: 10.5px;
+        font-weight: 700;
+      }
+      .chip-status {
+        display: inline-flex;
+        align-items: center;
+        padding: 3px 8px;
+        border-radius: 99px;
+        font-size: 10px;
+        font-weight: 800;
+        white-space: nowrap;
+      }
+      .status-koas {
+        background: var(--purple-bg);
+        color: var(--purple);
+      }
+      .status-mhs {
+        background: var(--success-bg);
+        color: #047857;
+      }
+      .status-drh {
+        background: var(--navy);
+        color: var(--white);
+      }
+
+      /* Status Badges */
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 4px 10px;
+        border-radius: 99px;
+        font-size: 11px;
+        font-weight: 700;
+      }
+      .badge-menunggu {
+        background: var(--warning-bg);
+        color: #b45309;
+      }
+      .badge-dikonfirmasi {
+        background: var(--light-cyan);
+        color: #0284c7;
+      }
+      .badge-selesai {
+        background: var(--success-bg);
+        color: #047857;
+      }
+      .badge-dibatalkan {
+        background: var(--danger-bg);
+        color: #b91c1c;
+      }
+      .badge-neutral {
+        background: var(--bg);
+        color: var(--text-muted);
+      }
+
+      /* Quick Actions */
+      .quick-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+      }
+      .quick-item {
+        background: var(--white);
+        border: 1px solid rgba(226, 234, 244, 0.9);
+        border-radius: 16px;
+        padding: 12px 5px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 7px;
+        cursor: pointer;
+        font-family: inherit;
+        color: var(--navy);
+        font-size: 10.5px;
+        font-weight: 700;
+        text-align: center;
+        box-shadow: var(--shadow-sm);
+        transition: transform 0.18s var(--ease-spring);
+      }
+      .quick-item:active {
+        transform: scale(0.95);
+      }
+      .quick-icon {
+        width: 38px;
+        height: 38px;
+        border-radius: 12px;
+        background: var(--light-cyan);
+        color: var(--navy);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* Stats Grid */
+      .stats-grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      .stat-card {
+        background: var(--white);
+        border-radius: 16px;
+        padding: 13px 12px;
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow-xs);
+        text-align: center;
+      }
+      .stat-val {
+        font-size: 20px;
+        font-weight: 800;
+        color: var(--navy);
+      }
+      .stat-lbl {
+        font-size: 10.5px;
+        color: var(--text-muted);
+        font-weight: 600;
+        margin-top: 2px;
+        line-height: 1.2;
+      }
+
+      /* Settings Menu & Toggle Switch */
+      .menu-list {
+        background: var(--white);
+        border-radius: var(--radius-lg);
+        border: 1px solid rgba(226, 234, 244, 0.85);
+        box-shadow: var(--shadow-sm);
+        overflow: hidden;
+        margin-bottom: 14px;
+      }
+      .menu-item {
+        width: 100%;
+        padding: 14px 16px;
+        background: transparent;
+        border: none;
+        border-bottom: 1px solid var(--bg);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        cursor: pointer;
+        font-family: inherit;
+        text-align: left;
+        color: var(--navy);
+        transition: background 0.18s;
+      }
+      .menu-item:last-child {
+        border-bottom: none;
+      }
+      .menu-item:active {
+        background: var(--bg);
+      }
+      .menu-item-left {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .menu-item-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 11px;
+        background: var(--light-cyan);
+        color: var(--navy);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .toggle-switch {
+        width: 44px;
+        height: 24px;
+        border-radius: 99px;
+        background: #cbd5e1;
+        position: relative;
+        transition: background 0.22s var(--ease-out);
+        flex-shrink: 0;
+      }
+      .toggle-switch.on {
+        background: var(--cyan);
+      }
+      .toggle-switch::after {
+        content: "";
+        position: absolute;
+        top: 3px;
+        left: 3px;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: var(--white);
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+        transition: transform 0.22s var(--ease-spring);
+      }
+      .toggle-switch.on::after {
+        transform: translateX(20px);
+      }
+
+      /* Doctor Card */
+      .doc-card {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+      }
+      .doc-info {
+        flex: 1;
+        min-width: 0;
+      }
+      .doc-name {
+        font-size: 14px;
+        font-weight: 800;
+        color: var(--navy);
+        line-height: 1.25;
+      }
+      .doc-spec {
+        font-size: 11.5px;
+        color: var(--cyan);
+        font-weight: 700;
+        margin-top: 2px;
+      }
+      .doc-meta {
+        font-size: 11px;
+        color: var(--text-muted);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 5px 0 9px;
+        align-items: center;
+      }
+      .doc-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-top: 9px;
+        border-top: 1px solid var(--bg);
+      }
+      .doc-price {
+        font-size: 13.5px;
+        font-weight: 800;
+        color: var(--navy);
+      }
+
+      /* Horizontal Scroll & Filter Pills */
+      .h-scroll {
+        display: flex;
+        gap: 8px;
+        overflow-x: auto;
+        padding-bottom: 4px;
+        margin-bottom: 10px;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .pill {
+        padding: 8px 14px;
+        border-radius: 99px;
+        border: 1.5px solid var(--border);
+        background: var(--white);
+        color: var(--text-muted);
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 700;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: all 0.2s var(--ease-out);
+      }
+      .pill:active {
+        transform: scale(0.95);
+      }
+      .pill.active {
+        background: var(--navy);
+        color: var(--white);
+        border-color: var(--navy);
+        box-shadow: 0 4px 10px rgba(16, 40, 70, 0.16);
+      }
+
+      /* Notice Box */
+      .notice-box {
+        background: var(--light-cyan);
+        border: 1px solid rgba(19, 189, 235, 0.3);
+        border-radius: 16px;
+        padding: 12px 14px;
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        margin-bottom: 14px;
+        font-size: 12px;
+        color: var(--navy);
+      }
+
+      /* Slot Grid */
+      .slot-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+      }
+      .slot-btn {
+        padding: 10px 6px;
+        border-radius: 12px;
+        border: 1.5px solid var(--border);
+        background: var(--white);
+        color: var(--navy);
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        text-align: center;
+        transition: all 0.18s var(--ease-spring);
+      }
+      .slot-btn:active {
+        transform: scale(0.94);
+      }
+      .slot-btn.active {
+        background: var(--navy);
+        color: var(--white);
+        border-color: var(--navy);
+      }
+
+      /* Medical Record Timeline */
+      .timeline-item {
+        position: relative;
+        padding-left: 18px;
+        padding-bottom: 14px;
+        border-left: 2px solid var(--light-cyan);
+        margin-left: 6px;
+      }
+      .timeline-item::before {
+        content: "";
+        position: absolute;
+        left: -6px;
+        top: 4px;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--cyan);
+        border: 2px solid var(--white);
+        box-shadow: 0 0 0 2px var(--light-cyan);
+      }
+
+      /* Bottom Sheet & Modal */
+      .modal-overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(11, 29, 51, 0.52);
+        backdrop-filter: blur(4px);
+        z-index: 60;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        animation: fadeIn 0.2s var(--ease-out);
+      }
+
+      .modal-sheet {
+        width: 100%;
+        max-height: 92%;
+        background: var(--bg);
+        border-top-left-radius: 26px;
+        border-top-right-radius: 26px;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        box-shadow: 0 -10px 32px rgba(11, 29, 51, 0.18);
+        animation: sheetSlideUp 0.32s var(--ease-spring);
+      }
+
+      .modal-sheet.full-sheet {
+        height: 100%;
+        max-height: 100%;
+        border-radius: 0;
+        animation: screenFadeUp 0.26s var(--ease-out);
+      }
+
+      .sheet-handle {
+        width: 40px;
+        height: 4px;
+        background: #cbd5e1;
+        border-radius: 99px;
+        margin: 10px auto 2px;
+        flex-shrink: 0;
+      }
+
+      .modal-header {
+        background: var(--white);
+        padding: 12px 18px 14px;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-shrink: 0;
+      }
+
+      .modal-header h3 {
+        font-size: 15px;
+        font-weight: 800;
+        color: var(--navy);
+      }
+      .modal-close {
+        width: 32px;
+        height: 32px;
+        border-radius: 10px;
+        border: none;
+        background: var(--bg);
+        color: var(--navy);
+        font-size: 18px;
+        font-weight: 700;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .modal-body {
+        flex: 1;
+        overflow-y: auto;
+        padding: 16px;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      /* Chat Room */
+      .chat-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .chat-bubble {
+        max-width: 82%;
+        padding: 10px 13px;
+        border-radius: 18px;
+        font-size: 13px;
+        line-height: 1.42;
+        animation: popIn 0.22s var(--ease-spring);
+      }
+      .chat-me {
+        align-self: flex-end;
+        background: var(--navy);
+        color: var(--white);
+        border-bottom-right-radius: 5px;
+      }
+      .chat-other {
+        align-self: flex-start;
+        background: var(--white);
+        color: var(--text-main);
+        border: 1px solid var(--border);
+        border-bottom-left-radius: 5px;
+      }
+      .chat-img {
+        width: 100%;
+        max-width: 210px;
+        border-radius: 12px;
+        margin-bottom: 6px;
+        cursor: zoom-in;
+        display: block;
+      }
+      .chat-meta {
+        font-size: 10px;
+        opacity: 0.72;
+        margin-top: 4px;
+        display: block;
+        text-align: right;
+      }
+
+      .chat-input-bar {
+        background: var(--white);
+        padding: 10px 12px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        flex-shrink: 0;
+      }
+
+      /* Lightbox */
+      .lightbox-overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(11, 29, 51, 0.92);
+        z-index: 120;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        animation: fadeIn 0.2s;
+      }
+      .lightbox-overlay img {
+        max-width: 100%;
+        max-height: 78%;
+        border-radius: 16px;
+        box-shadow: 0 12px 36px rgba(0, 0, 0, 0.4);
+        animation: popIn 0.25s var(--ease-spring);
+      }
+
+      /* Toast */
+      .toast-container {
+        position: absolute;
+        top: 14px;
+        left: 14px;
+        right: 14px;
+        z-index: 150;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        pointer-events: none;
+      }
+      .toast {
+        position: relative;
+        background: var(--deep-navy);
+        color: var(--white);
+        padding: 12px 14px 14px;
+        border-radius: 14px;
+        font-size: 12px;
+        font-weight: 600;
+        box-shadow: var(--shadow-md);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        overflow: hidden;
+        animation: toastSlideIn 0.3s var(--ease-spring);
+      }
+      .toast.toast-error {
+        background: #991b1b;
+      }
+      .toast-progress {
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        height: 3px;
+        background: var(--cyan);
+        width: 100%;
+        animation: toastProgress 2.8s linear forwards;
+      }
+
+      /* Utilities */
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .row-between {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      .mt-8 {
+        margin-top: 8px;
+      }
+      .mt-12 {
+        margin-top: 12px;
+      }
+      .mb-8 {
+        margin-bottom: 8px;
+      }
+      .mb-12 {
+        margin-bottom: 12px;
+      }
+      .text-muted {
+        color: var(--text-muted);
+        font-size: 12px;
+      }
+      .text-sm {
+        font-size: 12px;
+      }
+      .text-xs {
+        font-size: 11px;
+      }
+      .font-bold {
+        font-weight: 700;
+      }
+      .empty-state {
+        text-align: center;
+        padding: 30px 16px;
+        color: var(--text-muted);
+        font-size: 13px;
+      }
+      .hidden-file {
+        display: none;
+      }
+
+      /* Keyframes */
+      @keyframes splashPulse {
+        0% {
+          box-shadow: 0 0 0 0 rgba(19, 189, 235, 0.55);
+        }
+        70% {
+          box-shadow: 0 0 0 20px rgba(19, 189, 235, 0);
+        }
+        100% {
+          box-shadow: 0 0 0 0 rgba(19, 189, 235, 0);
+        }
+      }
+      @keyframes loadBar {
+        from {
+          width: 0%;
+        }
+        to {
+          width: 100%;
+        }
+      }
+      @keyframes rippleAnim {
+        to {
+          transform: scale(4);
+          opacity: 0;
+        }
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(14px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @keyframes screenFadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @keyframes sheetSlideUp {
+        from {
+          transform: translateY(100%);
+        }
+        to {
+          transform: translateY(0);
+        }
+      }
+      @keyframes popIn {
+        from {
+          opacity: 0;
+          transform: scale(0.88);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+      @keyframes navBounce {
+        0% {
+          transform: scale(0.82);
+        }
+        50% {
+          transform: scale(1.12);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+      @keyframes spin360 {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @keyframes toastSlideIn {
+        from {
+          opacity: 0;
+          transform: translateY(-18px) scale(0.95);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+      @keyframes toastProgress {
+        from {
+          width: 100%;
+        }
+        to {
+          width: 0%;
+        }
+      }
+    </style>
+    <!-- Firebase SDK (versi kompatibilitas agar mudah dipakai di file tunggal) -->
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  </head>
+  <body>
+    <div class="viewport-wrapper">
+      <div id="app" class="app-shell">
+        <!-- Animated Splash Screen -->
+        <div id="splash" class="splash-screen">
+          <div class="splash-logo">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="40" height="40">
+              <path
+                d="M12 10.5c-2.5 0-5 2.1-5 4.7 0 1.8 1.3 3.3 3.1 3.3 1 0 1.5-.3 1.9-.3s.9.3 1.9.3c1.8 0 3.1-1.5 3.1-3.3 0-2.6-2.5-4.7-5-4.7zM6.5 11c1.1 0 2-1.1 2-2.5S7.6 6 6.5 6 4.5 7.1 4.5 8.5 5.4 11 6.5 11zm3.7-2.2c1.1 0 2-1.2 2-2.7s-.9-2.6-2-2.6-2 1.1-2 2.6.9 2.7 2 2.7zm3.6 0c1.1 0 2-1.2 2-2.7s-.9-2.6-2-2.6-2 1.1-2 2.6.9 2.7 2 2.7zm3.7 2.2c1.1 0 2-1.1 2-2.5S18.6 6 17.5 6s-2 1.1-2 2.5.9 2.5 2 2.5z"
+              />
+            </svg>
+          </div>
+          <div class="splash-title">VETLINK</div>
+          <div class="splash-sub">Connecting Pets to Better Healthcare.</div>
+          <div class="splash-bar"><div class="splash-bar-fill"></div></div>
+        </div>
+
+        <!-- Toast Container -->
+        <div id="toast-container" class="toast-container"></div>
+
+        <!-- Main Dynamic App Root -->
+        <div
+          id="app-root"
+          style="
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+          "
+        ></div>
+
+        <!-- Hidden File Inputs -->
+        <input
+          type="file"
+          id="upload-profile-photo"
+          class="hidden-file"
+          accept="image/*"
+        />
+        <input
+          type="file"
+          id="upload-pet-photo"
+          class="hidden-file"
+          accept="image/*"
+        />
+        <input
+          type="file"
+          id="upload-chat-photo"
+          class="hidden-file"
+          accept="image/*"
+        />
+      </div>
+    </div>
+
+    <script>
+      (() => {
+        "use strict";
+
+        // =========================================================================
+        // 1. KONFIGURASI API XAMPP & SMART FALLBACK
+        // =========================================================================
+        const eqId = (a, b) => String(a) === String(b);
+        const esc = (str) =>
+          String(str ?? "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#39;");
+        const getInitials = (name) => {
+          const words = String(name ?? "")
+            .trim()
+            .split(/\s+/)
+            .filter(Boolean);
+          if (words.length === 0) return "?";
+          if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
+          return (words[0][0] + words[words.length - 1][0]).toUpperCase();
+        };
+        const renderAvatar = (src, name = "", size = 40, extraClass = "") => {
+          const px = Number(size) || 40;
+          const cls = extraClass ? ` ${esc(extraClass)}` : "";
+          if (src && String(src).trim() !== "") {
+            return `<img src="${esc(src)}" alt="${esc(name)}" class="avatar-img${cls}" style="width:${px}px;height:${px}px;border-radius:50%;object-fit:cover;" />`;
+          }
+          const initials = getInitials(name);
+          const fontSize = Math.max(12, Math.round(px * 0.38));
+          return `<div class="avatar-fallback${cls}" style="width:${px}px;height:${px}px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:${fontSize}px;background:#0ea5e9;color:#fff;flex-shrink:0;">${esc(initials)}</div>`;
+        };
+        const academicStatusClass = (status) => {
+          const s = String(status ?? "").toLowerCase();
+          if (s.includes("dokter")) return "badge-vet";
+          if (s.includes("koas")) return "badge-koas";
+          if (s.includes("mahasiswa")) return "badge-student";
+          return "badge-default";
+        };
+        const fmtRp = (num) =>
+          "Rp " + (Number(num) || 0).toLocaleString("id-ID");
+
+        const getOwnerById = (id) => {
+          const list =
+            typeof state !== "undefined" && Array.isArray(state.users)
+              ? state.users
+              : Array.isArray(fallbackDb.users)
+                ? fallbackDb.users
+                : [];
+          return list.find((u) => eqId(u.id, id)) || null;
+        };
+
+        const parseSlotsFromSchedule = (schedule) => {
+          if (!schedule) return ["09:00", "11:00", "14:00", "16:00"];
+          if (Array.isArray(schedule)) return schedule;
+          const matches = String(schedule).match(/\b\d{1,2}[:.]\d{2}\b/g);
+          return matches && matches.length
+            ? matches.map((t) => t.replace(".", ":"))
+            : ["09:00", "11:00", "14:00", "16:00"];
+        };
+        const API_URL = "api/api.php";
+        const SESSION_KEY = "vetlink_auth_user";
+        const NOTIF_PREF_KEY = "vetlink_notif_enabled";
+
+        const IS_LOCAL =
+          window.location.hostname === "localhost" ||
+          window.location.hostname === "127.0.0.1";
+
+        const DB_MODE = IS_LOCAL ? "xampp" : "firebase";
+
+        const firebaseConfig = {
+          apiKey: "AIzaSyBiS8Pa-xOkFYiCG5ZW1xiJChQWMJDh0r0",
+          authDomain: "vetlink-app-4a5ba.firebaseapp.com",
+          projectId: "vetlink-app-4a5ba",
+          storageBucket: "vetlink-app-4a5ba.firebasestorage.app",
+          messagingSenderId: "913250524610",
+          appId: "1:913250524610:web:fe1a2b7f57d1a3558b0a5b",
+          measurementId: "G-0WEZMTPK3G",
+        };
+
+        let firestoreDb = null;
+        if (DB_MODE === "firebase" && typeof firebase !== "undefined") {
+          if (!firebase.apps.length) {
+            firebase.initializeApp(firebaseConfig);
+          }
+          firestoreDb = firebase.firestore();
+        }
+
+        let chatPollTimer = null;
+
+        // Fallback in-memory data (HANYA dipakai jika preview dijalankan di luar XAMPP tanpa PHP)
+        const fallbackDb = {
+          nextId: 100,
+          users: [
+            {
+              id: 1,
+              role: "owner",
+              nama_lengkap: "Andi Pratama",
+              email: "andi@vetlink.id",
+              password: "123456",
+              no_telepon: "081234567890",
+              foto_profil: null,
+              nim: null,
+              universitas: null,
+              status_akademik: null,
+              spesialisasi: null,
+              nama_klinik: null,
+              biaya_konsultasi: 0,
+              jadwal_praktik: null,
+            },
+            {
+              id: 2,
+              role: "vet",
+              nama_lengkap: "Aulia Rahma, S.KH",
+              email: "aulia@ipb.ac.id",
+              password: "123456",
+              no_telepon: "081398765432",
+              foto_profil: null,
+              nim: "B04190042",
+              universitas: "IPB University",
+              status_akademik: "Koas / PPDH",
+              spesialisasi: "Kesehatan Hewan Kecil & Nutrisi",
+              nama_klinik: "RSHP IPB University, Bogor",
+              biaya_konsultasi: 35000,
+              jadwal_praktik: "Senin-Jumat: 09:00, 11:00, 14:00, 16:00",
+            },
+            {
+              id: 3,
+              role: "vet",
+              nama_lengkap: "drh. Dimas Santoso",
+              email: "dimas@ipb.ac.id",
+              password: "123456",
+              no_telepon: "081211223344",
+              foto_profil: null,
+              nim: "B04160015",
+              universitas: "IPB University",
+              status_akademik: "Dokter Hewan",
+              spesialisasi: "Bedah Minor & Vaksinasi",
+              nama_klinik: "Klinik Satwa Harmoni, Bogor",
+              biaya_konsultasi: 75000,
+              jadwal_praktik: "Senin-Sabtu: 10:00, 13:00, 15:30, 19:00",
+            },
+          ],
+          pets: [
+            {
+              id: 1,
+              owner_id: 1,
+              nama_hewan: "Mochi",
+              spesies: "Kucing",
+              ras: "British Shorthair",
+              jenis_kelamin: "Betina",
+              tanggal_lahir: "2024-03-12",
+              berat_badan: "3.80",
+              foto_hewan: null,
+              catatan_khusus: "Alergi makanan laut, sudah vaksin F3",
+              created_at: "2026-12-01 08:00:00",
+            },
+            {
+              id: 2,
+              owner_id: 1,
+              nama_hewan: "Bimo",
+              spesies: "Anjing",
+              ras: "Golden Retriever",
+              jenis_kelamin: "Jantan",
+              tanggal_lahir: "2023-08-20",
+              berat_badan: "22.50",
+              foto_hewan: null,
+              catatan_khusus: "Aktif, rutin obat cacing tiap 3 bulan",
+              created_at: "2026-12-02 09:00:00",
+            },
+          ],
+          appointments: [
+            {
+              id: 1,
+              owner_id: 1,
+              vet_id: 2,
+              pet_id: 1,
+              metode_konsultasi: "Online",
+              tanggal_janji: "2026-12-30",
+              jam_janji: "14:00",
+              keluhan:
+                "Nafsu makan berkurang 2 hari terakhir dan bulu agak rontok",
+              status: "Dikonfirmasi",
+              biaya: 35000,
+              created_at: "2026-12-28 10:00:00",
+            },
+          ],
+          records: [
+            {
+              id: 1,
+              appointment_id: 1,
+              pet_id: 1,
+              vet_id: 2,
+              tanggal_periksa: "2026-12-28",
+              diagnosis: "Dehidrasi ringan & stres adaptasi pakan",
+              tindakan_vaksin: "Pemeriksaan fisik & edukasi nutrisi",
+              resep_obat: "Vitamin B-Kompleks 1x sehari selama 5 hari",
+              rekomendasi_tindak_lanjut:
+                "Transisi pakan secara bertahap selama 7 hari dan pastikan air minum selalu tersedia",
+              jadwal_kontrol: "2027-01-05",
+              created_at: "2026-12-28 14:30:00",
+            },
+          ],
+          messages: [
+            {
+              id: 1,
+              appointment_id: 1,
+              sender_id: 1,
+              receiver_id: 2,
+              isi_pesan:
+                "Halo Kak Aulia, Mochi sejak kemarin makan sedikit dan lebih banyak tidur.",
+              lampiran_foto: null,
+              tipe_pesan: "text",
+              status_baca: 1,
+              created_at: "2026-12-29 09:15:00",
+            },
+            {
+              id: 2,
+              appointment_id: 1,
+              sender_id: 2,
+              receiver_id: 1,
+              isi_pesan:
+                "Halo Kak Andi, apakah Mochi ada gejala muntah atau diare? Boleh kirim foto kondisi matanya ya.",
+              lampiran_foto: null,
+              tipe_pesan: "text",
+              status_baca: 1,
+              created_at: "2026-12-29 09:18:00",
+            },
+          ],
+        };
+
+        async function apiRequest(action, payload = null) {
+          // 1. Jika dibuka online (GitHub Pages), arahkan ke Firebase
+          if (DB_MODE === "firebase" && firestoreDb) {
+            try {
+              return await handleFirebaseApi(action, payload);
+            } catch (err) {
+              console.warn("Firebase fallback:", err);
+              return handleFallbackApi(action, payload);
+            }
+          }
+
+          // 2. Jika dibuka di lokal (XAMPP), tetap pakai PHP/MySQL
+          const options =
+            payload !== null
+              ? {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify(payload),
+                }
+              : { method: "GET" };
+
+          try {
+            const res = await fetch(
+              `${API_URL}?action=${encodeURIComponent(action)}`,
+              options,
+            );
+            const contentType = res.headers.get("content-type") || "";
+            if (!contentType.includes("application/json")) {
+              throw new Error("NON_JSON_RESPONSE");
+            }
+            const json = await res.json();
+            return json;
+          } catch (err) {
+            return handleFallbackApi(action, payload);
+          }
+        }
+
+        async function handleFirebaseApi(action, input) {
+          const nowStr = new Date()
+            .toISOString()
+            .slice(0, 19)
+            .replace("T", " ");
+          const db = firestoreDb;
+          const stripPass = (u) => {
+            const c = { ...u };
+            delete c.password;
+            return c;
+          };
+
+          switch (action) {
+            case "login": {
+              const email = String(input?.email || "").toLowerCase();
+              const snap = await db.collection("users").get();
+              const u = snap.docs
+                .map((d) => ({ id: d.id, ...d.data() }))
+                .find(
+                  (x) =>
+                    String(x.email || "").toLowerCase() === email &&
+                    x.password === input?.password,
+                );
+              if (!u)
+                return {
+                  status: "error",
+                  message: "Email atau kata sandi salah.",
+                };
+              return { status: "success", user: stripPass(u) };
+            }
+            case "register": {
+              const email = String(input?.email || "").toLowerCase();
+              const snap = await db.collection("users").get();
+              const exists = snap.docs.some(
+                (d) => String(d.data().email || "").toLowerCase() === email,
+              );
+              if (exists)
+                return { status: "error", message: "Email sudah terdaftar." };
+
+              const newUser = {
+                role: input.role || "owner",
+                nama_lengkap: input.nama_lengkap,
+                email: input.email,
+                password: input.password,
+                no_telepon: input.no_telepon || null,
+                foto_profil: null,
+                nim: input.nim || null,
+                universitas: input.universitas || null,
+                status_akademik: input.status_akademik || null,
+                spesialisasi: input.spesialisasi || "Konsultasi Umum Hewan",
+                nama_klinik: input.nama_klinik || "Praktik Mandiri / Kampus",
+                biaya_konsultasi: Number(input.biaya_konsultasi) || 25000,
+                jadwal_praktik:
+                  input.jadwal_praktik || "Senin-Jumat: 09:00, 13:00, 16:00",
+                created_at: nowStr,
+              };
+              const ref = await db.collection("users").add(newUser);
+              return {
+                status: "success",
+                user: stripPass({ id: ref.id, ...newUser }),
+              };
+            }
+            case "get_all_data": {
+              const [uSnap, pSnap, aSnap, mSnap, rSnap] = await Promise.all([
+                db.collection("users").get(),
+                db.collection("pets").get(),
+                db.collection("appointments").get(),
+                db.collection("messages").get(),
+                db.collection("records").get(),
+              ]);
+              const toArr = (s) =>
+                s.docs.map((d) => ({ id: d.id, ...d.data() }));
+              const allUsers = toArr(uSnap).map(stripPass);
+              return {
+                status: "success",
+                data: {
+                  users: allUsers,
+                  vets: allUsers.filter((u) => u.role === "vet"),
+                  owners: allUsers.filter((u) => u.role !== "vet"),
+                  pets: toArr(pSnap),
+                  appointments: toArr(aSnap),
+                  messages: toArr(mSnap),
+                  records: toArr(rSnap),
+                },
+              };
+            }
+            case "update_profile": {
+              const updates = {
+                nama_lengkap: input.nama_lengkap,
+                no_telepon: input.no_telepon,
+              };
+              if (input.foto_profil) updates.foto_profil = input.foto_profil;
+              if (input.nim !== undefined) updates.nim = input.nim;
+              if (input.universitas !== undefined)
+                updates.universitas = input.universitas;
+              if (input.status_akademik !== undefined)
+                updates.status_akademik = input.status_akademik;
+              if (input.spesialisasi !== undefined)
+                updates.spesialisasi = input.spesialisasi;
+              if (input.nama_klinik !== undefined)
+                updates.nama_klinik = input.nama_klinik;
+              if (input.biaya_konsultasi !== undefined)
+                updates.biaya_konsultasi = Number(input.biaya_konsultasi) || 0;
+              if (input.jadwal_praktik !== undefined)
+                updates.jadwal_praktik = input.jadwal_praktik;
+
+              await db
+                .collection("users")
+                .doc(String(input.id))
+                .update(updates);
+              return {
+                status: "success",
+                foto_profil: input.foto_profil || null,
+              };
+            }
+            case "add_pet": {
+              const petData = {
+                owner_id: input.owner_id,
+                nama_hewan: input.nama_hewan,
+                spesies: input.spesies,
+                ras: input.ras || "",
+                umur: input.umur || "",
+                berat: input.berat || "",
+                catatan: input.catatan || "",
+                created_at: nowStr,
+              };
+              const ref = await db.collection("pets").add(petData);
+              return { status: "success", id: ref.id };
+            }
+            case "create_booking": {
+              const bookingData = {
+                owner_id: input.owner_id,
+                vet_id: input.vet_id,
+                pet_id: input.pet_id,
+                metode_konsultasi: input.metode_konsultasi,
+                tanggal_janji: input.tanggal_janji,
+                jam_janji: input.jam_janji,
+                keluhan: input.keluhan,
+                status: "Menunggu",
+                biaya: Number(input.biaya) || 0,
+                created_at: nowStr,
+              };
+              const ref = await db.collection("appointments").add(bookingData);
+              return { status: "success", id: ref.id };
+            }
+            case "update_booking_status": {
+              await db
+                .collection("appointments")
+                .doc(String(input.id))
+                .update({ status: input.status });
+              return { status: "success" };
+            }
+            case "send_message": {
+              const msgData = {
+                appointment_id: input.appointment_id,
+                sender_id: input.sender_id,
+                receiver_id: input.receiver_id,
+                isi_pesan: input.isi_pesan || "",
+                lampiran_foto: input.lampiran_foto || null,
+                tipe_pesan: input.lampiran_foto ? "image" : "text",
+                created_at: nowStr,
+              };
+              const ref = await db.collection("messages").add(msgData);
+              return {
+                status: "success",
+                id: ref.id,
+                lampiran_foto: input.lampiran_foto || null,
+              };
+            }
+            case "add_medical_record": {
+              const recData = {
+                appointment_id: input.appointment_id || null,
+                pet_id: input.pet_id,
+                vet_id: input.vet_id,
+                tanggal_periksa: input.tanggal_periksa,
+                diagnosis: input.diagnosis,
+                tindakan_vaksin: input.tindakan_vaksin || "",
+                resep_obat: input.resep_obat || "",
+                rekomendasi_tindak_lanjut:
+                  input.rekomendasi_tindak_lanjut || "",
+                jadwal_kontrol: input.jadwal_kontrol || null,
+                created_at: nowStr,
+              };
+              const ref = await db.collection("records").add(recData);
+              return { status: "success", id: ref.id };
+            }
+            default:
+              return { status: "error", message: "Action tidak dikenali." };
+          }
+        }
+
+        function handleFallbackApi(action, input) {
+          const nowStr = new Date()
+            .toISOString()
+            .slice(0, 19)
+            .replace("T", " ");
+          switch (action) {
+            case "login": {
+              const u = fallbackDb.users.find(
+                (x) =>
+                  x.email.toLowerCase() ===
+                    String(input.email || "").toLowerCase() &&
+                  x.password === input.password,
+              );
+              if (!u)
+                return {
+                  status: "error",
+                  message: "Email atau kata sandi salah.",
+                };
+              const copy = { ...u };
+              delete copy.password;
+              return { status: "success", user: copy };
+            }
+            case "register": {
+              if (
+                fallbackDb.users.some(
+                  (x) =>
+                    x.email.toLowerCase() ===
+                    String(input.email || "").toLowerCase(),
+                )
+              ) {
+                return { status: "error", message: "Email sudah terdaftar." };
+              }
+              const newUser = {
+                id: ++fallbackDb.nextId,
+                role: input.role || "owner",
+                nama_lengkap: input.nama_lengkap,
+                email: input.email,
+                password: input.password,
+                no_telepon: input.no_telepon || null,
+                foto_profil: null,
+                nim: input.nim || null,
+                universitas: input.universitas || null,
+                status_akademik: input.status_akademik || null,
+                spesialisasi: input.spesialisasi || "Konsultasi Umum Hewan",
+                nama_klinik: input.nama_klinik || "Praktik Mandiri / Kampus",
+                biaya_konsultasi: Number(input.biaya_konsultasi) || 25000,
+                jadwal_praktik:
+                  input.jadwal_praktik || "Senin-Jumat: 09:00, 13:00, 16:00",
+              };
+              fallbackDb.users.push(newUser);
+              const copy = { ...newUser };
+              delete copy.password;
+              return { status: "success", user: copy };
+            }
+            case "get_all_data": {
+              const strip = (u) => {
+                const c = { ...u };
+                delete c.password;
+                return c;
+              };
+              return {
+                status: "success",
+                data: {
+                  vets: fallbackDb.users
+                    .filter((u) => u.role === "vet")
+                    .map(strip),
+                  owners: fallbackDb.users
+                    .filter((u) => u.role === "owner")
+                    .map(strip),
+                  pets: [...fallbackDb.pets].reverse(),
+                  appointments: [...fallbackDb.appointments].reverse(),
+                  records: [...fallbackDb.records].reverse(),
+                  messages: [...fallbackDb.messages],
+                },
+              };
+            }
+            case "update_profile": {
+              const u = fallbackDb.users.find(
+                (x) => String(x.id) === String(input.id),
+              );
+              if (u) {
+                u.nama_lengkap = input.nama_lengkap;
+                u.no_telepon = input.no_telepon;
+                if (input.foto_profil) u.foto_profil = input.foto_profil;
+                if (input.nim !== undefined) u.nim = input.nim;
+                if (input.universitas !== undefined)
+                  u.universitas = input.universitas;
+                if (input.status_akademik !== undefined)
+                  u.status_akademik = input.status_akademik;
+                if (input.spesialisasi !== undefined)
+                  u.spesialisasi = input.spesialisasi;
+                if (input.nama_klinik !== undefined)
+                  u.nama_klinik = input.nama_klinik;
+                if (input.biaya_konsultasi !== undefined)
+                  u.biaya_konsultasi = Number(input.biaya_konsultasi) || 0;
+                if (input.jadwal_praktik !== undefined)
+                  u.jadwal_praktik = input.jadwal_praktik;
+              }
+              return {
+                status: "success",
+                foto_profil: input.foto_profil || null,
+              };
+            }
+            case "add_pet": {
+              const id = ++fallbackDb.nextId;
+              fallbackDb.pets.push({
+                id,
+                owner_id: input.owner_id,
+                nama_hewan: input.nama_hewan,
+                spesies: input.spesies,
+                ras: input.ras,
+                jenis_kelamin: input.jenis_kelamin,
+                tanggal_lahir: input.tanggal_lahir || null,
+                berat_badan: input.berat_badan || "0.00",
+                foto_hewan: input.foto_hewan || null,
+                catatan_khusus: input.catatan_khusus || "",
+                created_at: nowStr,
+              });
+              return { status: "success", id };
+            }
+            case "create_booking": {
+              const id = ++fallbackDb.nextId;
+              fallbackDb.appointments.push({
+                id,
+                owner_id: input.owner_id,
+                vet_id: input.vet_id,
+                pet_id: input.pet_id,
+                metode_konsultasi: input.metode_konsultasi,
+                tanggal_janji: input.tanggal_janji,
+                jam_janji: input.jam_janji,
+                keluhan: input.keluhan,
+                status: "Menunggu",
+                biaya: Number(input.biaya) || 0,
+                created_at: nowStr,
+              });
+              return { status: "success", id };
+            }
+            case "update_booking_status": {
+              const a = fallbackDb.appointments.find(
+                (x) => String(x.id) === String(input.id),
+              );
+              if (a) a.status = input.status;
+              return { status: "success" };
+            }
+            case "send_message": {
+              const id = ++fallbackDb.nextId;
+              fallbackDb.messages.push({
+                id,
+                appointment_id: input.appointment_id,
+                sender_id: input.sender_id,
+                receiver_id: input.receiver_id,
+                isi_pesan: input.isi_pesan || "",
+                lampiran_foto: input.lampiran_foto || null,
+                tipe_pesan: input.lampiran_foto ? "image" : "text",
+                status_baca: 0,
+                created_at: nowStr,
+              });
+              return {
+                status: "success",
+                id,
+                lampiran_foto: input.lampiran_foto || null,
+              };
+            }
+            case "add_medical_record": {
+              const id = ++fallbackDb.nextId;
+              fallbackDb.records.push({
+                id,
+                appointment_id: input.appointment_id || null,
+                pet_id: input.pet_id,
+                vet_id: input.vet_id,
+                tanggal_periksa: input.tanggal_periksa,
+                diagnosis: input.diagnosis,
+                tindakan_vaksin: input.tindakan_vaksin || "",
+                resep_obat: input.resep_obat || "",
+                rekomendasi_tindak_lanjut:
+                  input.rekomendasi_tindak_lanjut || "",
+                jadwal_kontrol: input.jadwal_kontrol || null,
+                created_at: nowStr,
+              });
+              return { status: "success", id };
+            }
+            default:
+              return { status: "error", message: "Action tidak dikenali." };
+          }
+        }
+
+        // =========================================================================
+        // 2. STATE APLIKASI
+        // =========================================================================
+        const state = {
+          currentUser: null,
+          activeTab: "home",
+          data: {
+            vets: [],
+            owners: [],
+            pets: [],
+            appointments: [],
+            records: [],
+            messages: [],
+          },
+        };
+
+        const ui = {
+          authMode: "login",
+          regRole: "owner",
+          authLoading: false,
+          docSearch: "",
+          docChip: "Semua",
+          bookingFilter: "Semua",
+          vetAptFilter: "Menunggu",
+          selectedPetId: null,
+          modal: null,
+          lightboxImg: null,
+          tempPetPhoto: null,
+          activeChatAptId: null,
+          notifEnabled: localStorage.getItem(NOTIF_PREF_KEY) !== "false",
+        };
+
+        // =========================================================================
+        // 3. IKON SVG BERSIH
+        // =========================================================================
+        const ICONS = {
+          paw: `<svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M12 10.5c-2.5 0-5 2.1-5 4.7 0 1.8 1.3 3.3 3.1 3.3 1 0 1.5-.3 1.9-.3s.9.3 1.9.3c1.8 0 3.1-1.5 3.1-3.3 0-2.6-2.5-4.7-5-4.7zM6.5 11c1.1 0 2-1.1 2-2.5S7.6 6 6.5 6 4.5 7.1 4.5 8.5 5.4 11 6.5 11zm3.7-2.2c1.1 0 2-1.2 2-2.7s-.9-2.6-2-2.6-2 1.1-2 2.6.9 2.7 2 2.7zm3.6 0c1.1 0 2-1.2 2-2.7s-.9-2.6-2-2.6-2 1.1-2 2.6.9 2.7 2 2.7zm3.7 2.2c1.1 0 2-1.1 2-2.5S18.6 6 17.5 6s-2 1.1-2 2.5.9 2.5 2 2.5z"/></svg>`,
+          home: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 001 1h12a1 1 0 001-1V9.5"/></svg>`,
+          doctors: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4.8 2.3A.3.3 0 105 2H4a2 2 0 00-2 2v5a6 6 0 006 6v0a6 6 0 006-6V4a2 2 0 00-2-2h-1a.2.2 0 10.3.3"/><path d="M8 15v1a6 6 0 006 6v0a6 6 0 006-6v-4"/><circle cx="20" cy="10" r="2"/></svg>`,
+          calendar: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>`,
+          health: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0016.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 002 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>`,
+          profile: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>`,
+          dashboard: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>`,
+          patients: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>`,
+          clock: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
+          bell: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>`,
+          shield: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
+          help: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>`,
+          chevronRight: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="16" height="16" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>`,
+          search: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>`,
+          chat: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>`,
+          plus: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="17" height="17" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>`,
+          camera: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="14" height="14" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>`,
+          image: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>`,
+          send: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>`,
+          check: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" width="10" height="10" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`,
+          cap: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>`,
+          clinic: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>`,
+          idCard: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>`,
+        };
+
+        // =========================================================================
+        // 5. SINKRONISASI DATA OTOMATIS DI LATAR BELAKANG
+        // =========================================================================
+        async function syncAllData(silent = true) {
+          const res = await apiRequest("get_all_data");
+
+          if (res && res.status === "success" && res.data) {
+            state.data = res.data;
+            // Perbarui object currentUser agar selalu sinkron dengan database
+            if (state.currentUser) {
+              const list =
+                state.currentUser.role === "vet"
+                  ? state.data.vets
+                  : state.data.owners;
+              const fresh = list.find((u) => eqId(u.id, state.currentUser.id));
+              if (fresh) {
+                state.currentUser = fresh;
+                localStorage.setItem(SESSION_KEY, JSON.stringify(fresh));
+              }
+            }
+          } else if (!silent && res && res.message) {
+            showToast(res.message, true);
+          }
+          render();
+        }
+
+        function startChatPolling() {
+          stopChatPolling();
+          chatPollTimer = setInterval(async () => {
+            if (ui.modal && ui.modal.type === "chat") {
+              const prevCount = state.data.messages.length;
+              await syncAllData(true);
+              if (state.data.messages.length !== prevCount) {
+                const sc = document.getElementById("chat-scroll");
+                if (sc) sc.scrollTop = sc.scrollHeight;
+              }
+            } else {
+              stopChatPolling();
+            }
+          }, 5000);
+        }
+
+        function stopChatPolling() {
+          if (chatPollTimer) {
+            clearInterval(chatPollTimer);
+            chatPollTimer = null;
+          }
+        }
+
+        // =========================================================================
+        // 6. RENDER UTAMA
+        // =========================================================================
+        function render() {
+          const root = document.getElementById("app-root");
+          if (!state.currentUser) {
+            root.innerHTML =
+              renderAuthScreen() + renderModal() + renderLightbox();
+            bindEvents();
+            return;
+          }
+
+          const isOwner = state.currentUser.role === "owner";
+          const myNotifCount = state.data.appointments.filter(
+            (a) =>
+              (isOwner
+                ? eqId(a.owner_id, state.currentUser.id)
+                : eqId(a.vet_id, state.currentUser.id)) &&
+              (a.status === "Menunggu" || a.status === "Dikonfirmasi"),
+          ).length;
+
+          root.innerHTML = `
+          <header class="app-header">
+            <div class="header-brand">
+              <div class="brand-mark">${ICONS.paw}</div>
+              <div class="header-title-group">
+                <h1>VETLINK</h1>
+                <span>${isOwner ? "Pemilik Hewan" : "Mitra Medis & FKH"}</span>
+              </div>
+            </div>
+            <div class="header-actions">
+              <button class="icon-btn" data-action="open-notifications" aria-label="Notifikasi" title="Notifikasi">
+                ${ICONS.bell}
+                ${myNotifCount > 0 ? '<span class="notif-dot"></span>' : ""}
+              </button>
+              <button class="icon-btn" style="padding:0; overflow:hidden;" data-action="nav" data-tab="profile" aria-label="Profil">
+                ${
+                  state.currentUser.foto_profil
+                    ? `<img src="${esc(state.currentUser.foto_profil)}" style="width:100%;height:100%;object-fit:cover;" />`
+                    : esc(getInitials(state.currentUser.nama_lengkap))
+                }
+              </button>
+            </div>
+          </header>
+
+          <main class="app-main" id="main-scroll">
+            <div class="screen-enter">
+              ${isOwner ? renderOwnerTab() : renderVetTab()}
+            </div>
+          </main>
+
+          <nav class="bottom-nav">
+            ${isOwner ? renderOwnerNav() : renderVetNav()}
+          </nav>
+
+          ${renderModal()}
+          ${renderLightbox()}
+        `;
+
+          bindEvents();
+        }
+
+        // =========================================================================
+        // 7. AUTENTIKASI (LOGIN & REGISTER)
+        // =========================================================================
+        function renderAuthScreen() {
+          const isLogin = ui.authMode === "login";
+          const isVet = ui.regRole === "vet";
+
+          return `
+          <div class="auth-screen screen-enter">
+            <div class="auth-hero">
+              <div class="auth-logo">${ICONS.paw}</div>
+              <h1>VETLINK APP</h1>
+              <p>Connecting Pets to Better Healthcare.</p>
+              <div class="auth-collab-pill">${ICONS.cap} Kolaborasi Kesehatan Hewan Indonesia</div>
+            </div>
+
+            <div class="auth-body">
+              <div class="segmented-control">
+                <button class="segmented-btn ${isLogin ? "active" : ""}" data-action="auth-mode" data-mode="login">Masuk</button>
+                <button class="segmented-btn ${!isLogin ? "active" : ""}" data-action="auth-mode" data-mode="register">Daftar Akun</button>
+              </div>
+
+              <div class="card" style="margin-bottom:0;">
+                ${
+                  isLogin
+                    ? `
+                  <form id="login-form">
+                    <div class="form-group">
+                      <label class="form-label">Alamat Email</label>
+                      <input type="email" id="login-email" class="form-control" placeholder="nama@email.com" required />
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">Kata Sandi</label>
+                      <input type="password" id="login-password" class="form-control" placeholder="Masukkan kata sandi" required />
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block mt-8" ${ui.authLoading ? "disabled" : ""}>
+                      ${ui.authLoading ? '<span class="btn-spinner"></span> Memproses...' : "Masuk ke VETLINK"}
+                    </button>
+                  </form>
+                `
+                    : `
+                  <form id="register-form">
+                    <label class="form-label">Pilih Peran Akun</label>
+                    <div class="role-cards">
+                      <button type="button" class="role-card ${!isVet ? "active" : ""}" data-action="reg-role" data-role="owner">
+                        <div class="role-card-icon">${ICONS.paw}</div>
+                        <div class="role-card-title">Pemilik Hewan</div>
+                        <div class="role-card-sub">Konsultasi & rekam medis</div>
+                      </button>
+                      <button type="button" class="role-card ${isVet ? "active" : ""}" data-action="reg-role" data-role="vet">
+                        <div class="role-card-icon">${ICONS.doctors}</div>
+                        <div class="role-card-title">Mitra Medis / FKH</div>
+                        <div class="role-card-sub">Mahasiswa, Koas & Dokter</div>
+                      </button>
+                    </div>
+
+                    <div class="form-group">
+                      <label class="form-label">Nama Lengkap</label>
+                      <input type="text" id="reg-nama" class="form-control" placeholder="${isVet ? "Contoh: Aulia Rahma, S.KH" : "Contoh: Andi Pratama"}" required />
+                    </div>
+                    <div class="grid-2">
+                      <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input type="email" id="reg-email" class="form-control" placeholder="email@domain.id" required />
+                      </div>
+                      <div class="form-group">
+                        <label class="form-label">No. Telepon</label>
+                        <input type="text" id="reg-telp" class="form-control" placeholder="0812xxxx" required />
+                      </div>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">Kata Sandi</label>
+                      <input type="password" id="reg-pass" class="form-control" placeholder="Minimal 6 karakter" minlength="6" required />
+                    </div>
+
+                    ${
+                      isVet
+                        ? `
+                      <div style="border-top:1px solid var(--border); padding-top:12px; margin-top:4px;">
+                        <div class="font-bold text-xs mb-8" style="color:var(--cyan);">Identitas Akademik & Praktik</div>
+                        <div class="grid-2">
+                          <div class="form-group">
+                            <label class="form-label">NIM Mahasiswa</label>
+                            <input type="text" id="reg-nim" class="form-control" placeholder="B04190042" required />
+                          </div>
+                          <div class="form-group">
+                            <label class="form-label">Status Akademik</label>
+                            <select id="reg-status" class="form-control">
+                              <option value="Mahasiswa FKH">Mahasiswa FKH</option>
+                              <option value="Koas / PPDH">Koas / PPDH</option>
+                              <option value="Dokter Hewan">Dokter Hewan</option>
+                            </select>
+                          </div>
+                        </div>
+                        <div class="form-group">
+                          <label class="form-label">Perguruan Tinggi / Universitas</label>
+                          <input type="text" id="reg-univ" class="form-control" placeholder="IPB University" required />
+                        </div>
+                        <div class="form-group">
+                          <label class="form-label">Spesialisasi / Fokus Keilmuan</label>
+                          <input type="text" id="reg-spec" class="form-control" placeholder="Kesehatan Hewan Kecil & Nutrisi" required />
+                        </div>
+                        <div class="grid-2">
+                          <div class="form-group">
+                            <label class="form-label">Nama Klinik / Institusi</label>
+                            <input type="text" id="reg-klinik" class="form-control" placeholder="RSHP IPB University" required />
+                          </div>
+                          <div class="form-group">
+                            <label class="form-label">Biaya Konsultasi (Rp)</label>
+                            <input type="number" id="reg-biaya" class="form-control" value="35000" min="0" required />
+                          </div>
+                        </div>
+                        <div class="form-group">
+                          <label class="form-label">Jadwal Praktik</label>
+                          <input type="text" id="reg-jadwal" class="form-control" value="Senin-Jumat: 09:00, 11:00, 14:00, 16:00" required />
+                        </div>
+                      </div>
+                    `
+                        : ""
+                    }
+
+                    <button type="submit" class="btn btn-primary btn-block mt-8" ${ui.authLoading ? "disabled" : ""}>
+                      ${ui.authLoading ? '<span class="btn-spinner"></span> Mendaftar...' : "Daftar & Masuk"}
+                    </button>
+                  </form>
+                `
+                }
+              </div>
+            </div>
+          </div>
+        `;
+        }
+
+        // =========================================================================
+        // 8. BOTTOM NAVIGATION
+        // =========================================================================
+        function renderOwnerNav() {
+          const items = [
+            { id: "home", label: "Home", icon: ICONS.home },
+            { id: "doctors", label: "Doctors", icon: ICONS.doctors },
+            { id: "booking", label: "Booking", icon: ICONS.calendar },
+            { id: "health", label: "Health", icon: ICONS.health },
+            { id: "profile", label: "Profile", icon: ICONS.profile },
+          ];
+          return items
+            .map(
+              (it) => `
+          <button class="nav-item ${state.activeTab === it.id ? "active" : ""}" data-action="nav" data-tab="${it.id}">
+            <span class="nav-icon-wrap">${it.icon}</span>
+            <span>${it.label}</span>
+          </button>
+        `,
+            )
+            .join("");
+        }
+
+        function renderVetNav() {
+          const items = [
+            { id: "dashboard", label: "Dashboard", icon: ICONS.dashboard },
+            { id: "appointments", label: "Appointments", icon: ICONS.calendar },
+            { id: "patients", label: "Patients", icon: ICONS.patients },
+            { id: "schedule", label: "Schedule", icon: ICONS.clock },
+            { id: "profile", label: "Profile", icon: ICONS.profile },
+          ];
+          return items
+            .map(
+              (it) => `
+          <button class="nav-item ${state.activeTab === it.id ? "active" : ""}" data-action="nav" data-tab="${it.id}">
+            <span class="nav-icon-wrap">${it.icon}</span>
+            <span>${it.label}</span>
+          </button>
+        `,
+            )
+            .join("");
+        }
+
+        // =========================================================================
+        // 9. LAYAR PET OWNER (owner)
+        // =========================================================================
+        function renderOwnerTab() {
+          switch (state.activeTab) {
+            case "home":
+              return renderOwnerHome();
+            case "doctors":
+              return renderOwnerDoctors();
+            case "booking":
+              return renderOwnerBooking();
+            case "health":
+              return renderOwnerHealth();
+            case "profile":
+              return renderOwnerProfile();
+            default:
+              return renderOwnerHome();
+          }
+        }
+
+        function renderVetCard(v) {
+          return `
+          <div class="card card-clickable stagger-card" data-action="open-vet-detail" data-vet-id="${v.id}">
+            <div class="doc-card">
+              ${renderAvatar(v.foto_profil, getInitials(v.nama_lengkap), "", "avatar-navy", true)}
+              <div class="doc-info">
+                <div class="row-between" style="align-items:flex-start;">
+                  <div class="doc-name">${esc(v.nama_lengkap)}</div>
+                  ${v.status_akademik ? `<span class="chip-status ${academicStatusClass(v.status_akademik)}">${esc(v.status_akademik)}</span>` : ""}
+                </div>
+                <div class="academic-meta">
+                  ${v.nim ? `<span class="chip-nim">${ICONS.idCard} NIM: ${esc(v.nim)}</span>` : ""}
+                  ${v.universitas ? `<span class="chip-univ">${ICONS.cap} ${esc(v.universitas)}</span>` : ""}
+                </div>
+                <div class="doc-spec">${esc(v.spesialisasi || "Konsultasi Umum Hewan")}</div>
+                <div class="doc-meta">
+                  <span>${ICONS.clinic} ${esc(v.nama_klinik || "Praktik Mandiri")}</span>
+                </div>
+                <div class="doc-footer">
+                  <span class="doc-price">${fmtRp(v.biaya_konsultasi)}</span>
+                  <button class="btn btn-light btn-sm" data-action="open-vet-detail" data-vet-id="${v.id}">Detail & Booking</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+        }
+
+        function renderOwnerHome() {
+          const user = state.currentUser;
+          const myPets = state.data.pets.filter((p) =>
+            eqId(p.owner_id, user.id),
+          );
+          const myApts = state.data.appointments.filter((a) =>
+            eqId(a.owner_id, user.id),
+          );
+          const nextApt = myApts.find(
+            (a) => a.status === "Dikonfirmasi" || a.status === "Menunggu",
+          );
+          const nextVet = nextApt ? getVetById(nextApt.vet_id) : null;
+          const nextPet = nextApt ? getPetById(nextApt.pet_id) : null;
+
+          const myPetIds = myPets.map((p) => String(p.id));
+          const latestReminder = state.data.records.find(
+            (r) => myPetIds.includes(String(r.pet_id)) && r.jadwal_kontrol,
+          );
+          const remPet = latestReminder
+            ? getPetById(latestReminder.pet_id)
+            : null;
+
+          return `
+          <div class="hero-curved">
+            <div class="row mb-12">
+              ${renderAvatar(user.foto_profil, getInitials(user.nama_lengkap), "", "avatar-navy")}
+              <div>
+                <h2>Halo, ${esc(user.nama_lengkap)}!</h2>
+                <p>Jaga kesehatan hewan kesayangan bersama mitra terpercaya.</p>
+              </div>
+            </div>
+            <form id="home-search-form" class="search-box">
+              ${ICONS.search}
+              <input type="text" id="home-search-input" class="form-control" placeholder="Cari mitra, NIM, IPB University, spesialisasi..." />
+            </form>
+          </div>
+
+          <div class="floating-overlap">
+            <div class="quick-grid">
+              <button class="quick-item" data-action="nav" data-tab="doctors"><span class="quick-icon">${ICONS.doctors}</span><span>Cari Mitra</span></button>
+              <button class="quick-item" data-action="open-booking-modal"><span class="quick-icon">${ICONS.calendar}</span><span>Buat Janji</span></button>
+              <button class="quick-item" data-action="nav" data-tab="health"><span class="quick-icon">${ICONS.health}</span><span>Rekam Medis</span></button>
+              <button class="quick-item" data-action="open-add-pet"><span class="quick-icon">${ICONS.plus}</span><span>Tambah Hewan</span></button>
+            </div>
+          </div>
+
+          <div class="page-pad" style="padding-top:2px;">
+            <div class="section-header">
+              <span class="section-title">Hewan Terdaftar</span>
+              <button class="section-link" data-action="open-add-pet">+ Tambah</button>
+            </div>
+            <div class="h-scroll">
+              ${
+                myPets.length
+                  ? myPets
+                      .map(
+                        (pet) => `
+                <div class="card card-tight card-clickable" style="min-width:170px; margin-bottom:0;" data-action="goto-pet" data-pet-id="${pet.id}">
+                  <div class="row">
+                    ${renderAvatar(pet.foto_hewan, "PET_SVG", "avatar-sm")}
+                    <div>
+                      <div class="font-bold">${esc(pet.nama_hewan)}</div>
+                      <div class="text-xs text-muted">${esc(pet.spesies)} • ${calcAge(pet.tanggal_lahir)}</div>
+                    </div>
+                  </div>
+                </div>
+              `,
+                      )
+                      .join("")
+                  : `
+                <div class="card card-tight text-xs text-muted" style="width:100%; margin-bottom:0;">
+                  Belum ada hewan terdaftar. Ketuk "+ Tambah" untuk menambahkan hewan peliharaan Anda.
+                </div>
+              `
+              }
+            </div>
+
+            ${
+              nextApt
+                ? `
+              <div class="section-header">
+                <span class="section-title">Janji Temu Berikutnya</span>
+                <button class="section-link" data-action="nav" data-tab="booking">Semua</button>
+              </div>
+              <div class="card stagger-card">
+                <div class="row-between mb-8">
+                  <span class="badge ${statusBadgeClass(nextApt.status)}">${esc(nextApt.status)}</span>
+                  <span class="text-xs text-muted">${fmtDateId(nextApt.tanggal_janji)} • ${esc(nextApt.jam_janji)}</span>
+                </div>
+                <div class="row mb-8">
+                  ${renderAvatar(nextVet?.foto_profil, getInitials(nextVet?.nama_lengkap), "avatar-sm", "avatar-navy", true)}
+                  <div>
+                    <div class="font-bold">${esc(nextVet?.nama_lengkap || "Mitra Medis")}</div>
+                    <div class="text-xs text-muted">${nextVet?.nim ? `NIM: ${esc(nextVet.nim)} • ` : ""}${esc(nextVet?.universitas || "")}</div>
+                    <div class="text-xs text-muted">Pasien: ${esc(nextPet?.nama_hewan || "-")} • ${esc(nextApt.metode_konsultasi)}</div>
+                  </div>
+                </div>
+                ${
+                  nextApt.status === "Dikonfirmasi"
+                    ? `
+                  <button class="btn btn-light btn-sm btn-block" data-action="open-chat" data-apt-id="${nextApt.id}">${ICONS.chat} Buka Chat Konsultasi</button>
+                `
+                    : ""
+                }
+              </div>
+            `
+                : ""
+            }
+
+            ${
+              latestReminder && remPet
+                ? `
+              <div class="notice-box">
+                <div style="color:var(--navy); flex-shrink:0;">${ICONS.calendar}</div>
+                <div>
+                  <div class="font-bold">Pengingat Kontrol: ${esc(remPet.nama_hewan)}</div>
+                  <div class="text-xs">Jadwal kontrol ulang pada <b>${fmtDateId(latestReminder.jadwal_kontrol)}</b> — ${esc(latestReminder.diagnosis)}.</div>
+                </div>
+              </div>
+            `
+                : ""
+            }
+
+            <div class="section-header">
+              <span class="section-title">Mitra Medis & Akademik</span>
+              <button class="section-link" data-action="nav" data-tab="doctors">Lihat Semua</button>
+            </div>
+            ${
+              state.data.vets.length
+                ? state.data.vets
+                    .slice(0, 4)
+                    .map((v) => renderVetCard(v))
+                    .join("")
+                : `<div class="empty-state">Belum ada mitra medis terdaftar.</div>`
+            }
+          </div>
+        `;
+        }
+
+        function renderOwnerDoctors() {
+          const chips = [
+            "Semua",
+            "Koas / PPDH",
+            "Mahasiswa FKH",
+            "Dokter Hewan",
+            "IPB University",
+          ];
+          const q = ui.docSearch.toLowerCase();
+          const list = state.data.vets.filter((v) => {
+            const matchQ =
+              !q ||
+              (v.nama_lengkap || "").toLowerCase().includes(q) ||
+              (v.nim || "").toLowerCase().includes(q) ||
+              (v.universitas || "").toLowerCase().includes(q) ||
+              (v.spesialisasi || "").toLowerCase().includes(q) ||
+              (v.nama_klinik || "").toLowerCase().includes(q);
+            const matchChip =
+              ui.docChip === "Semua" ||
+              (ui.docChip === "IPB University" &&
+                (v.universitas || "").toLowerCase().includes("ipb")) ||
+              (v.status_akademik || "") === ui.docChip;
+            return matchQ && matchChip;
+          });
+
+          return `
+          <div class="page-pad">
+            <div class="search-box mb-12">
+              ${ICONS.search}
+              <input type="text" id="doc-search-input" class="form-control" value="${esc(ui.docSearch)}" placeholder="Cari nama, NIM, universitas, klinik..." />
+            </div>
+
+            <div class="h-scroll">
+              ${chips.map((c) => `<button class="pill ${ui.docChip === c ? "active" : ""}" data-action="doc-chip" data-val="${c}">${c}</button>`).join("")}
+            </div>
+
+            <div class="text-xs text-muted font-bold mb-12">${list.length} Mitra Medis Tersedia</div>
+            ${list.length ? list.map((v) => renderVetCard(v)).join("") : `<div class="empty-state">Tidak ditemukan mitra medis yang sesuai pencarian.</div>`}
+          </div>
+        `;
+        }
+
+        function renderOwnerBooking() {
+          const tabs = [
+            "Semua",
+            "Menunggu",
+            "Dikonfirmasi",
+            "Selesai",
+            "Dibatalkan",
+          ];
+          const myApts = state.data.appointments.filter((a) =>
+            eqId(a.owner_id, state.currentUser.id),
+          );
+          const list = myApts.filter(
+            (a) =>
+              ui.bookingFilter === "Semua" || a.status === ui.bookingFilter,
+          );
+
+          return `
+          <div class="page-pad">
+            <div class="row-between mb-12">
+              <span class="section-title">Janji Temu Saya</span>
+              <button class="btn btn-primary btn-sm" data-action="open-booking-modal">${ICONS.plus} Buat Janji</button>
+            </div>
+
+            <div class="h-scroll">
+              ${tabs.map((t) => `<button class="pill ${ui.bookingFilter === t ? "active" : ""}" data-action="booking-filter" data-val="${t}">${t}</button>`).join("")}
+            </div>
+
+            ${
+              list.length
+                ? list
+                    .map((a) => {
+                      const vet = getVetById(a.vet_id);
+                      const pet = getPetById(a.pet_id);
+                      return `
+                <div class="card stagger-card">
+                  <div class="row-between mb-8">
+                    <span class="badge ${statusBadgeClass(a.status)}">${esc(a.status)}</span>
+                    <span class="text-xs text-muted">${fmtDateId(a.tanggal_janji)} • ${esc(a.jam_janji)}</span>
+                  </div>
+                  <div class="row mb-8">
+                    ${renderAvatar(vet?.foto_profil, getInitials(vet?.nama_lengkap), "avatar-sm", "avatar-navy", true)}
+                    <div>
+                      <div class="font-bold">${esc(vet?.nama_lengkap || "Mitra Medis")}</div>
+                      <div class="academic-meta" style="margin:2px 0;">
+                        ${vet?.nim ? `<span class="chip-nim">NIM: ${esc(vet.nim)}</span>` : ""}
+                        ${vet?.universitas ? `<span class="chip-univ">${esc(vet.universitas)}</span>` : ""}
+                      </div>
+                      <div class="text-xs text-muted">${esc(a.metode_konsultasi)} • ${fmtRp(a.biaya)}</div>
+                    </div>
+                  </div>
+                  <div class="text-sm mb-12" style="background:var(--bg); padding:9px 11px; border-radius:12px;">
+                    <b>Pasien:</b> ${esc(pet?.nama_hewan || "-")} (${esc(pet?.spesies || "-")})<br/>
+                    <b>Keluhan:</b> ${esc(a.keluhan)}
+                  </div>
+                  <div class="row">
+                    ${
+                      a.status === "Dikonfirmasi" || a.status === "Selesai"
+                        ? `
+                      <button class="btn btn-cyan btn-sm" style="flex:1;" data-action="open-chat" data-apt-id="${a.id}">${ICONS.chat} Ruang Konsultasi</button>
+                    `
+                        : ""
+                    }
+                    ${
+                      a.status === "Menunggu"
+                        ? `
+                      <button class="btn btn-danger btn-sm" style="flex:1;" data-action="update-apt-status" data-apt-id="${a.id}" data-status="Dibatalkan">Batalkan</button>
+                    `
+                        : ""
+                    }
+                  </div>
+                </div>
+              `;
+                    })
+                    .join("")
+                : `<div class="empty-state">Belum ada janji temu pada status ini.</div>`
+            }
+          </div>
+        `;
+        }
+
+        function renderOwnerHealth() {
+          const myPets = state.data.pets.filter((p) =>
+            eqId(p.owner_id, state.currentUser.id),
+          );
+          if (!myPets.length) {
+            return `
+            <div class="page-pad empty-state">
+              <p class="mb-12">Belum ada profil hewan peliharaan terdaftar.</p>
+              <button class="btn btn-primary" data-action="open-add-pet">${ICONS.plus} Tambah Hewan Peliharaan</button>
+            </div>
+          `;
+          }
+
+          let currentPet =
+            myPets.find((p) => eqId(p.id, ui.selectedPetId)) || myPets[0];
+          ui.selectedPetId = currentPet.id;
+          const recs = state.data.records.filter((r) =>
+            eqId(r.pet_id, currentPet.id),
+          );
+
+          return `
+          <div class="page-pad">
+            <div class="row-between mb-8">
+              <span class="section-title">Profil Hewan & Rekam Medis</span>
+              <button class="btn btn-primary btn-sm" data-action="open-add-pet">${ICONS.plus} Tambah Hewan</button>
+            </div>
+
+            <div class="h-scroll">
+              ${myPets
+                .map(
+                  (p) => `
+                <button class="pill ${eqId(p.id, currentPet.id) ? "active" : ""}" data-action="select-pet" data-pet-id="${p.id}">
+                  ${esc(p.nama_hewan)} (${esc(p.spesies)})
+                </button>
+              `,
+                )
+                .join("")}
+            </div>
+
+            <div class="card">
+              <div class="row mb-12">
+                ${renderAvatar(currentPet.foto_hewan, "PET_SVG", "avatar-lg", "", false, true)}
+                <div>
+                  <div class="font-bold" style="font-size:16px;">${esc(currentPet.nama_hewan)}</div>
+                  <div class="text-xs text-muted">${esc(currentPet.spesies)} • ${esc(currentPet.ras || "-")}</div>
+                  <div class="text-xs text-muted">${esc(currentPet.jenis_kelamin)} • ${calcAge(currentPet.tanggal_lahir)} • ${esc(currentPet.berat_badan)} kg</div>
+                </div>
+              </div>
+              ${currentPet.catatan_khusus ? `<div class="text-xs text-muted" style="background:var(--bg);padding:9px 11px;border-radius:12px;">Catatan: ${esc(currentPet.catatan_khusus)}</div>` : ""}
+            </div>
+
+            <div class="section-header">
+              <span class="section-title">Timeline Rekam Medis (${recs.length})</span>
+            </div>
+
+            ${
+              recs.length
+                ? recs
+                    .map((r) => {
+                      const vet = getVetById(r.vet_id);
+                      return `
+                <div class="timeline-item stagger-card">
+                  <div class="card card-tight" style="margin-bottom:0;">
+                    <div class="row-between mb-8">
+                      <span class="font-bold text-sm">${esc(r.diagnosis)}</span>
+                      <span class="text-xs text-muted">${fmtDateId(r.tanggal_periksa)}</span>
+                    </div>
+                    <div class="text-xs text-muted mb-8">
+                      Diperiksa oleh: <b>${esc(vet?.nama_lengkap || "Mitra Medis")}</b>
+                      ${vet?.nim ? ` • NIM: ${esc(vet.nim)}` : ""} ${vet?.universitas ? `(${esc(vet.universitas)})` : ""}
+                    </div>
+                    ${r.tindakan_vaksin ? `<div class="text-xs mb-8"><b>Tindakan / Vaksin:</b> ${esc(r.tindakan_vaksin)}</div>` : ""}
+                    ${r.resep_obat ? `<div class="text-xs mb-8" style="background:var(--bg);padding:8px 10px;border-radius:10px;"><b>Resep Obat:</b> ${esc(r.resep_obat)}</div>` : ""}
+                    ${r.rekomendasi_tindak_lanjut ? `<div class="text-xs text-muted"><b>Tindak Lanjut:</b> ${esc(r.rekomendasi_tindak_lanjut)}</div>` : ""}
+                    ${r.jadwal_kontrol ? `<div class="text-xs mt-8" style="color:var(--cyan);font-weight:700;">Jadwal Kontrol Ulang: ${fmtDateId(r.jadwal_kontrol)}</div>` : ""}
+                  </div>
+                </div>
+              `;
+                    })
+                    .join("")
+                : `<div class="empty-state">Belum ada catatan medis untuk ${esc(currentPet.nama_hewan)}.</div>`
+            }
+          </div>
+        `;
+        }
+
+        function renderOwnerProfile() {
+          const u = state.currentUser;
+          return `
+          <div class="page-pad">
+            <div class="card">
+              <div class="row mb-12">
+                <div class="avatar-wrap">
+                  ${renderAvatar(u.foto_profil, getInitials(u.nama_lengkap), "avatar-lg", "avatar-navy", false, true)}
+                  <button class="avatar-cam-btn" data-action="trigger-profile-upload" title="Unggah Foto Profil">${ICONS.camera}</button>
+                </div>
+                <div>
+                  <div class="font-bold" style="font-size:16px;">${esc(u.nama_lengkap)}</div>
+                  <div class="text-xs text-muted">${esc(u.email)}</div>
+                  <div class="text-xs text-muted">${esc(u.no_telepon || "-")}</div>
+                </div>
+              </div>
+              <form id="owner-profile-form">
+                <div class="form-group">
+                  <label class="form-label">Nama Lengkap</label>
+                  <input type="text" id="op-nama" class="form-control" value="${esc(u.nama_lengkap)}" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Nomor Telepon</label>
+                  <input type="text" id="op-telp" class="form-control" value="${esc(u.no_telepon || "")}" required />
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Simpan Profil</button>
+              </form>
+            </div>
+
+            ${renderSettingsMenu()}
+
+            <button class="btn btn-danger btn-block" data-action="logout">Keluar Akun</button>
+          </div>
+        `;
+        }
+
+        // =========================================================================
+        // 10. LAYAR VETERINARIAN / MAHASISWA FKH (vet)
+        // =========================================================================
+        function renderVetTab() {
+          switch (state.activeTab) {
+            case "dashboard":
+              return renderVetDashboard();
+            case "appointments":
+              return renderVetAppointments();
+            case "patients":
+              return renderVetPatients();
+            case "schedule":
+              return renderVetSchedule();
+            case "profile":
+              return renderVetProfile();
+            default:
+              return renderVetDashboard();
+          }
+        }
+
+        function renderVetDashboard() {
+          const vet = state.currentUser;
+          const myApts = state.data.appointments.filter((a) =>
+            eqId(a.vet_id, vet.id),
+          );
+          const todayStr = new Date().toISOString().slice(0, 10);
+          const todayCount = myApts.filter(
+            (a) => a.tanggal_janji === todayStr,
+          ).length;
+          const pending = myApts.filter((a) => a.status === "Menunggu");
+          const confirmed = myApts.filter((a) => a.status === "Dikonfirmasi");
+          const completed = myApts.filter((a) => a.status === "Selesai");
+          const uniquePets = new Set(myApts.map((a) => String(a.pet_id)));
+
+          return `
+          <div class="hero-curved">
+            <div class="row">
+              ${renderAvatar(vet.foto_profil, getInitials(vet.nama_lengkap), "", "avatar-navy", true)}
+              <div>
+                <h2>${esc(vet.nama_lengkap)}</h2>
+                <p>${vet.nim ? `NIM: ${esc(vet.nim)} • ` : ""}${esc(vet.universitas || "Mitra VETLINK")}</p>
+                ${vet.status_akademik ? `<span class="chip-status ${academicStatusClass(vet.status_akademik)}" style="margin-top:4px;">${esc(vet.status_akademik)}</span>` : ""}
+              </div>
+            </div>
+          </div>
+
+          <div class="floating-overlap">
+            <div class="stats-grid-2">
+              <div class="stat-card"><div class="stat-val" style="color:var(--cyan);">${todayCount}</div><div class="stat-lbl">Janji Hari Ini</div></div>
+              <div class="stat-card"><div class="stat-val" style="color:var(--warning);">${pending.length}</div><div class="stat-lbl">Menunggu</div></div>
+              <div class="stat-card"><div class="stat-val">${uniquePets.size}</div><div class="stat-lbl">Total Pasien</div></div>
+              <div class="stat-card"><div class="stat-val" style="color:var(--success);">${completed.length}</div><div class="stat-lbl">Selesai</div></div>
+            </div>
+          </div>
+
+          <div class="page-pad" style="padding-top:4px;">
+            <div class="section-header">
+              <span class="section-title">Permintaan Booking Masuk</span>
+              <button class="section-link" data-action="nav" data-tab="appointments">Semua</button>
+            </div>
+
+            ${
+              pending.length
+                ? pending
+                    .map((a) => {
+                      const pet = getPetById(a.pet_id);
+                      const owner = getOwnerById(a.owner_id);
+                      return `
+                <div class="card stagger-card">
+                  <div class="row-between mb-8">
+                    <span class="badge badge-menunggu">Menunggu</span>
+                    <span class="text-xs text-muted">${fmtDateId(a.tanggal_janji)} • ${esc(a.jam_janji)}</span>
+                  </div>
+                  <div class="row mb-8">
+                    ${renderAvatar(pet?.foto_hewan, "PET_SVG", "avatar-sm")}
+                    <div>
+                      <div class="font-bold">${esc(pet?.nama_hewan || "-")} (${esc(pet?.spesies || "-")})</div>
+                      <div class="text-xs text-muted">Pemilik: ${esc(owner?.nama_lengkap || "-")} • ${esc(a.metode_konsultasi)}</div>
+                    </div>
+                  </div>
+                  <div class="text-sm mb-12" style="background:var(--bg);padding:9px 11px;border-radius:12px;">${esc(a.keluhan)}</div>
+                  <div class="grid-2">
+                    <button class="btn btn-success btn-sm" data-action="update-apt-status" data-apt-id="${a.id}" data-status="Dikonfirmasi">Terima</button>
+                    <button class="btn btn-danger btn-sm" data-action="update-apt-status" data-apt-id="${a.id}" data-status="Dibatalkan">Tolak</button>
+                  </div>
+                </div>
+              `;
+                    })
+                    .join("")
+                : `<div class="card card-tight text-xs text-muted">Tidak ada permintaan booking baru saat ini.</div>`
+            }
+
+            <div class="section-header">
+              <span class="section-title">Agenda Dikonfirmasi</span>
+            </div>
+            ${
+              confirmed.length
+                ? confirmed
+                    .map((a) => {
+                      const pet = getPetById(a.pet_id);
+                      const owner = getOwnerById(a.owner_id);
+                      return `
+                <div class="card card-tight stagger-card">
+                  <div class="row mb-8">
+                    ${renderAvatar(owner?.foto_profil, getInitials(owner?.nama_lengkap), "avatar-sm")}
+                    <div>
+                      <div class="font-bold">${esc(pet?.nama_hewan || "-")} • ${esc(owner?.nama_lengkap || "-")}</div>
+                      <div class="text-xs text-muted">${esc(a.metode_konsultasi)} • ${fmtDateId(a.tanggal_janji)} (${esc(a.jam_janji)})</div>
+                    </div>
+                  </div>
+                  <div class="grid-2">
+                    <button class="btn btn-light btn-sm" data-action="open-chat" data-apt-id="${a.id}">${ICONS.chat} Chat</button>
+                    <button class="btn btn-outline btn-sm" data-action="open-med-modal" data-pet-id="${a.pet_id}" data-apt-id="${a.id}">Catat Medis</button>
+                  </div>
+                </div>
+              `;
+                    })
+                    .join("")
+                : `<div class="empty-state">Belum ada agenda janji temu aktif.</div>`
+            }
+          </div>
+        `;
+        }
+
+        function renderVetAppointments() {
+          const tabs = ["Menunggu", "Dikonfirmasi", "Selesai", "Dibatalkan"];
+          const list = state.data.appointments.filter(
+            (a) =>
+              eqId(a.vet_id, state.currentUser.id) &&
+              a.status === ui.vetAptFilter,
+          );
+
+          return `
+          <div class="page-pad">
+            <div class="section-header" style="margin-top:0;"><span class="section-title">Manajemen Janji Temu</span></div>
+            <div class="h-scroll">
+              ${tabs.map((t) => `<button class="pill ${ui.vetAptFilter === t ? "active" : ""}" data-action="vet-apt-filter" data-val="${t}">${t}</button>`).join("")}
+            </div>
+
+            ${
+              list.length
+                ? list
+                    .map((a) => {
+                      const pet = getPetById(a.pet_id);
+                      const owner = getOwnerById(a.owner_id);
+                      return `
+                <div class="card stagger-card">
+                  <div class="row-between mb-8">
+                    <span class="badge ${statusBadgeClass(a.status)}">${esc(a.status)}</span>
+                    <span class="text-xs text-muted">${fmtDateId(a.tanggal_janji)} • ${esc(a.jam_janji)}</span>
+                  </div>
+                  <div class="row mb-8">
+                    ${renderAvatar(pet?.foto_hewan, "PET_SVG", "avatar-sm")}
+                    <div>
+                      <div class="font-bold">${esc(pet?.nama_hewan || "-")} (${esc(pet?.spesies || "-")})</div>
+                      <div class="text-xs text-muted">Pemilik: ${esc(owner?.nama_lengkap || "-")} • ${esc(a.metode_konsultasi)}</div>
+                    </div>
+                  </div>
+                  <div class="text-sm mb-12" style="background:var(--bg);padding:9px 11px;border-radius:12px;"><b>Keluhan:</b> ${esc(a.keluhan)}</div>
+                  <div class="row" style="flex-wrap:wrap;">
+                    ${
+                      a.status === "Menunggu"
+                        ? `
+                      <button class="btn btn-success btn-sm" style="flex:1;" data-action="update-apt-status" data-apt-id="${a.id}" data-status="Dikonfirmasi">Terima</button>
+                      <button class="btn btn-danger btn-sm" style="flex:1;" data-action="update-apt-status" data-apt-id="${a.id}" data-status="Dibatalkan">Tolak</button>
+                    `
+                        : ""
+                    }
+                    ${
+                      a.status === "Dikonfirmasi"
+                        ? `
+                      <button class="btn btn-cyan btn-sm" style="flex:1;" data-action="open-chat" data-apt-id="${a.id}">${ICONS.chat} Konsultasi</button>
+                      <button class="btn btn-outline btn-sm" data-action="open-med-modal" data-pet-id="${a.pet_id}" data-apt-id="${a.id}">Rekam Medis</button>
+                      <button class="btn btn-primary btn-sm btn-block" data-action="update-apt-status" data-apt-id="${a.id}" data-status="Selesai">Tandai Selesai</button>
+                    `
+                        : ""
+                    }
+                    ${
+                      a.status === "Selesai"
+                        ? `
+                      <button class="btn btn-light btn-sm btn-block" data-action="open-chat" data-apt-id="${a.id}">${ICONS.chat} Lihat Riwayat Chat</button>
+                    `
+                        : ""
+                    }
+                  </div>
+                </div>
+              `;
+                    })
+                    .join("")
+                : `<div class="empty-state">Tidak ada janji temu pada status ini.</div>`
+            }
+          </div>
+        `;
+        }
+
+        function renderVetPatients() {
+          const myApts = state.data.appointments.filter((a) =>
+            eqId(a.vet_id, state.currentUser.id),
+          );
+          const handledPetIds = [
+            ...new Set(myApts.map((a) => String(a.pet_id))),
+          ];
+          const petsList = handledPetIds.length
+            ? state.data.pets.filter((p) =>
+                handledPetIds.includes(String(p.id)),
+              )
+            : state.data.pets;
+
+          return `
+          <div class="page-pad">
+            <div class="section-header" style="margin-top:0;"><span class="section-title">Daftar Pasien Hewan</span></div>
+            ${
+              petsList.length
+                ? petsList
+                    .map((p) => {
+                      const owner = getOwnerById(p.owner_id);
+                      const recs = state.data.records.filter((r) =>
+                        eqId(r.pet_id, p.id),
+                      );
+                      return `
+                <div class="card card-clickable stagger-card" data-action="open-patient-detail" data-pet-id="${p.id}">
+                  <div class="row-between">
+                    <div class="row">
+                      ${renderAvatar(p.foto_hewan, "PET_SVG")}
+                      <div>
+                        <div class="font-bold">${esc(p.nama_hewan)} <span class="text-xs text-muted">(${esc(p.spesies)})</span></div>
+                        <div class="text-xs text-muted">${esc(p.ras || "-")} • ${calcAge(p.tanggal_lahir)} • ${esc(p.berat_badan)} kg</div>
+                        <div class="text-xs text-muted">Pemilik: ${esc(owner?.nama_lengkap || "-")}</div>
+                      </div>
+                    </div>
+                    <span class="badge badge-neutral">${recs.length} Medis</span>
+                  </div>
+                </div>
+              `;
+                    })
+                    .join("")
+                : `<div class="empty-state">Belum ada pasien terdaftar.</div>`
+            }
+          </div>
+        `;
+        }
+
+        function renderVetSchedule() {
+          const v = state.currentUser;
+          const currentSlots = parseSlotsFromSchedule(v.jadwal_praktik);
+          const allSlots = [
+            "08:00",
+            "09:00",
+            "10:00",
+            "11:00",
+            "13:00",
+            "14:00",
+            "15:30",
+            "16:00",
+            "19:00",
+          ];
+
+          return `
+          <div class="page-pad">
+            <div class="section-header" style="margin-top:0;"><span class="section-title">Jadwal Praktik & Biaya</span></div>
+            <div class="notice-box">
+              <div>${ICONS.clock}</div>
+              <div class="text-xs">Perubahan jadwal dan biaya konsultasi akan langsung diperbarui pada halaman pemesanan Pemilik Hewan.</div>
+            </div>
+
+            <div class="card">
+              <div class="font-bold text-sm mb-8">Slot Waktu Aktif (Ketuk untuk toggle)</div>
+              <div class="slot-grid mb-12">
+                ${allSlots
+                  .map(
+                    (t) => `
+                  <button type="button" class="slot-btn ${currentSlots.includes(t) ? "active" : ""}" data-action="toggle-schedule-slot" data-time="${t}">${t}</button>
+                `,
+                  )
+                  .join("")}
+              </div>
+
+              <form id="vet-schedule-form">
+                <div class="form-group">
+                  <label class="form-label">Teks Jadwal Praktik</label>
+                  <input type="text" id="vs-jadwal" class="form-control" value="${esc(v.jadwal_praktik || "Senin-Jumat: 09:00, 11:00, 14:00, 16:00")}" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Nama Klinik / Institusi</label>
+                  <input type="text" id="vs-klinik" class="form-control" value="${esc(v.nama_klinik || "")}" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Biaya Konsultasi (Rp)</label>
+                  <input type="number" id="vs-biaya" class="form-control" value="${Number(v.biaya_konsultasi) || 0}" min="0" required />
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Simpan Jadwal</button>
+              </form>
+            </div>
+          </div>
+        `;
+        }
+
+        function renderVetProfile() {
+          const v = state.currentUser;
+          return `
+          <div class="page-pad">
+            <div class="card">
+              <div class="row mb-12">
+                <div class="avatar-wrap">
+                  ${renderAvatar(v.foto_profil, getInitials(v.nama_lengkap), "avatar-lg", "avatar-navy", false, true)}
+                  <button class="avatar-cam-btn" data-action="trigger-profile-upload" title="Unggah Foto Profil">${ICONS.camera}</button>
+                </div>
+                <div>
+                  <div class="font-bold" style="font-size:15px;">${esc(v.nama_lengkap)}</div>
+                  <div class="academic-meta">
+                    ${v.nim ? `<span class="chip-nim">NIM: ${esc(v.nim)}</span>` : ""}
+                    ${v.universitas ? `<span class="chip-univ">${esc(v.universitas)}</span>` : ""}
+                  </div>
+                  ${v.status_akademik ? `<span class="chip-status ${academicStatusClass(v.status_akademik)}">${esc(v.status_akademik)}</span>` : ""}
+                </div>
+              </div>
+
+              <form id="vet-profile-form">
+                <div class="form-group"><label class="form-label">Nama Lengkap & Gelar</label><input id="vp-nama" class="form-control" value="${esc(v.nama_lengkap)}" required /></div>
+                <div class="form-group"><label class="form-label">No. Telepon</label><input id="vp-telp" class="form-control" value="${esc(v.no_telepon || "")}" required /></div>
+                <div class="grid-2">
+                  <div class="form-group"><label class="form-label">NIM Mahasiswa</label><input id="vp-nim" class="form-control" value="${esc(v.nim || "")}" required /></div>
+                  <div class="form-group">
+                    <label class="form-label">Status Akademik</label>
+                    <select id="vp-status" class="form-control">
+                      ${["Mahasiswa FKH", "Koas / PPDH", "Dokter Hewan"].map((st) => `<option value="${st}" ${v.status_akademik === st ? "selected" : ""}>${st}</option>`).join("")}
+                    </select>
+                  </div>
+                </div>
+                <div class="form-group"><label class="form-label">Perguruan Tinggi / Universitas</label><input id="vp-univ" class="form-control" value="${esc(v.universitas || "")}" required /></div>
+                <div class="form-group"><label class="form-label">Spesialisasi</label><input id="vp-spec" class="form-control" value="${esc(v.spesialisasi || "")}" required /></div>
+                <div class="grid-2">
+                  <div class="form-group"><label class="form-label">Nama Klinik / Institusi</label><input id="vp-klinik" class="form-control" value="${esc(v.nama_klinik || "")}" required /></div>
+                  <div class="form-group"><label class="form-label">Biaya Konsultasi (Rp)</label><input type="number" id="vp-biaya" class="form-control" value="${Number(v.biaya_konsultasi) || 0}" required /></div>
+                </div>
+                <div class="form-group"><label class="form-label">Jadwal Praktik</label><input id="vp-jadwal" class="form-control" value="${esc(v.jadwal_praktik || "")}" required /></div>
+                <button type="submit" class="btn btn-primary btn-block">Simpan Profil Mitra</button>
+              </form>
+            </div>
+
+            ${renderSettingsMenu()}
+
+            <button class="btn btn-danger btn-block" data-action="logout">Keluar Akun</button>
+          </div>
+        `;
+        }
+
+        function renderSettingsMenu() {
+          return `
+          <div class="menu-list">
+            <button type="button" class="menu-item" data-action="toggle-notif-pref">
+              <div class="menu-item-left">
+                <div class="menu-item-icon">${ICONS.bell}</div>
+                <div>
+                  <div class="font-bold text-sm">Pengaturan Notifikasi</div>
+                  <div class="text-xs text-muted">Pengingat janji temu & pesan baru</div>
+                </div>
+              </div>
+              <div class="toggle-switch ${ui.notifEnabled ? "on" : ""}"></div>
+            </button>
+            <button type="button" class="menu-item" data-action="open-privacy">
+              <div class="menu-item-left">
+                <div class="menu-item-icon">${ICONS.shield}</div>
+                <div>
+                  <div class="font-bold text-sm">Privasi & Keamanan</div>
+                  <div class="text-xs text-muted">Perlindungan data akun & rekam medis</div>
+                </div>
+              </div>
+              <span class="text-muted">${ICONS.chevronRight}</span>
+            </button>
+            <button type="button" class="menu-item" data-action="open-help">
+              <div class="menu-item-left">
+                <div class="menu-item-icon">${ICONS.help}</div>
+                <div>
+                  <div class="font-bold text-sm">Pusat Bantuan & Tentang VETLINK</div>
+                  <div class="text-xs text-muted">Panduan layanan & informasi aplikasi</div>
+                </div>
+              </div>
+              <span class="text-muted">${ICONS.chevronRight}</span>
+            </button>
+          </div>
+        `;
+        }
+
+        // =========================================================================
+        // 11. MODALS, BOTTOM SHEETS & LIGHTBOX
+        // =========================================================================
+        function renderLightbox() {
+          if (!ui.lightboxImg) return "";
+          return `
+          <div class="lightbox-overlay" data-action="close-lightbox">
+            <img src="${esc(ui.lightboxImg)}" alt="Pratinjau Gambar" />
+            <button class="btn btn-light btn-sm mt-12" data-action="close-lightbox">Tutup</button>
+          </div>
+        `;
+        }
+
+        function renderModal() {
+          if (!ui.modal) return "";
+          const { type, data } = ui.modal;
+
+          if (type === "vet_detail") {
+            const v = getVetById(data.vetId);
+            if (!v) return "";
+            const slots = parseSlotsFromSchedule(v.jadwal_praktik);
+            return `
+            <div class="modal-overlay" data-action="close-modal-bg">
+              <div class="modal-sheet">
+                <div class="sheet-handle"></div>
+                <div class="modal-header"><h3>Profil Mitra Medis</h3><button class="modal-close" data-action="close-modal">&times;</button></div>
+                <div class="modal-body">
+                  <div class="card">
+                    <div class="row mb-12">
+                      ${renderAvatar(v.foto_profil, getInitials(v.nama_lengkap), "avatar-lg", "avatar-navy", true, true)}
+                      <div>
+                        <div class="font-bold" style="font-size:15px;">${esc(v.nama_lengkap)}</div>
+                        ${v.status_akademik ? `<span class="chip-status ${academicStatusClass(v.status_akademik)}" style="margin-top:4px;">${esc(v.status_akademik)}</span>` : ""}
+                      </div>
+                    </div>
+                    <div class="academic-meta mb-12">
+                      ${v.nim ? `<span class="chip-nim">${ICONS.idCard} NIM: ${esc(v.nim)}</span>` : ""}
+                      ${v.universitas ? `<span class="chip-univ">${ICONS.cap} ${esc(v.universitas)}</span>` : ""}
+                    </div>
+                    <div class="text-xs mb-8"><b>Spesialisasi:</b> ${esc(v.spesialisasi || "-")}</div>
+                    <div class="text-xs mb-8"><b>Klinik / Institusi:</b> ${esc(v.nama_klinik || "-")}</div>
+                    <div class="text-xs mb-8"><b>Jadwal Praktik:</b> ${esc(v.jadwal_praktik || "-")}</div>
+                    <div class="text-xs"><b>Biaya Konsultasi:</b> <span style="color:var(--navy);font-weight:800;">${fmtRp(v.biaya_konsultasi)}</span></div>
+                  </div>
+                  <div class="card">
+                    <div class="font-bold text-sm mb-8">Slot Waktu Tersedia</div>
+                    <div class="slot-grid">
+                      ${slots.map((s) => `<span class="slot-btn" style="cursor:default;">${esc(s)}</span>`).join("")}
+                    </div>
+                  </div>
+                  <button class="btn btn-primary btn-block" data-action="open-booking-modal" data-vet-id="${v.id}">Buat Janji Konsultasi</button>
+                </div>
+              </div>
+            </div>
+          `;
+          }
+
+          if (type === "booking_modal") {
+            const myPets = state.data.pets.filter((p) =>
+              eqId(p.owner_id, state.currentUser.id),
+            );
+            const selVetId = data.vetId || state.data.vets[0]?.id || "";
+            const vet = getVetById(selVetId);
+            const slots = parseSlotsFromSchedule(vet?.jadwal_praktik);
+            const today = new Date().toISOString().slice(0, 10);
+
+            return `
+            <div class="modal-overlay" data-action="close-modal-bg">
+              <div class="modal-sheet">
+                <div class="sheet-handle"></div>
+                <div class="modal-header"><h3>Buat Janji Konsultasi</h3><button class="modal-close" data-action="close-modal">&times;</button></div>
+                <div class="modal-body">
+                  <form id="booking-form">
+                    <div class="form-group">
+                      <label class="form-label">Pilih Mitra Medis / Mahasiswa FKH</label>
+                      <select id="bk-vet" class="form-control">
+                        ${state.data.vets.map((v) => `<option value="${v.id}" ${eqId(v.id, selVetId) ? "selected" : ""}>${esc(v.nama_lengkap)} — ${esc(v.universitas || "")} (${fmtRp(v.biaya_konsultasi)})</option>`).join("")}
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">Pilih Hewan Peliharaan</label>
+                      <select id="bk-pet" class="form-control" required>
+                        ${myPets.map((p) => `<option value="${p.id}">${esc(p.nama_hewan)} (${esc(p.spesies)})</option>`).join("")}
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">Metode Konsultasi</label>
+                      <select id="bk-method" class="form-control">
+                        <option value="Online">Online (Chat & Foto)</option>
+                        <option value="Klinik">Klinik (Kunjungan Langsung)</option>
+                      </select>
+                    </div>
+                    <div class="grid-2">
+                      <div class="form-group"><label class="form-label">Tanggal Janji</label><input type="date" id="bk-date" class="form-control" value="${today}" required /></div>
+                      <div class="form-group">
+                        <label class="form-label">Jam Konsultasi</label>
+                        <select id="bk-time" class="form-control" required>
+                          ${slots.map((s) => `<option value="${esc(s)}">${esc(s)}</option>`).join("")}
+                        </select>
+                      </div>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">Keluhan / Gejala Hewan</label>
+                      <textarea id="bk-keluhan" class="form-control" placeholder="Jelaskan kondisi hewan peliharaan Anda..." required></textarea>
+                    </div>
+                    ${vet ? `<div class="notice-box" style="margin-bottom:12px;"><div class="text-xs"><b>Ringkasan Biaya:</b> ${esc(vet.nama_lengkap)} (${fmtRp(vet.biaya_konsultasi)})</div></div>` : ""}
+                    <button type="submit" class="btn btn-primary btn-block">Kirim Permintaan Booking</button>
+                  </form>
+                </div>
+              </div>
+            </div>
+          `;
+          }
+
+          if (type === "add_pet") {
+            return `
+            <div class="modal-overlay" data-action="close-modal-bg">
+              <div class="modal-sheet">
+                <div class="sheet-handle"></div>
+                <div class="modal-header"><h3>Tambah Hewan Peliharaan</h3><button class="modal-close" data-action="close-modal">&times;</button></div>
+                <div class="modal-body">
+                  <div class="row mb-12" style="justify-content:center; flex-direction:column;">
+                    <div class="avatar-wrap">
+                      ${renderAvatar(ui.tempPetPhoto, "PET_SVG", "avatar-lg")}
+                      <button type="button" class="avatar-cam-btn" data-action="trigger-pet-upload">${ICONS.camera}</button>
+                    </div>
+                    <span class="text-xs text-muted">Ketuk kamera untuk unggah foto hewan</span>
+                  </div>
+                  <form id="add-pet-form">
+                    <div class="grid-2">
+                      <div class="form-group"><label class="form-label">Nama Hewan</label><input id="ap-nama" class="form-control" placeholder="Contoh: Mochi" required /></div>
+                      <div class="form-group"><label class="form-label">Spesies</label><input id="ap-spesies" class="form-control" placeholder="Kucing / Anjing" required /></div>
+                    </div>
+                    <div class="grid-2">
+                      <div class="form-group"><label class="form-label">Ras</label><input id="ap-ras" class="form-control" placeholder="Persia / Domestik" /></div>
+                      <div class="form-group">
+                        <label class="form-label">Jenis Kelamin</label>
+                        <select id="ap-jk" class="form-control">
+                          <option value="Jantan">Jantan</option>
+                          <option value="Betina">Betina</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="grid-2">
+                      <div class="form-group"><label class="form-label">Tanggal Lahir</label><input type="date" id="ap-tgl" class="form-control" /></div>
+                      <div class="form-group"><label class="form-label">Berat Badan (kg)</label><input type="number" step="0.1" id="ap-berat" class="form-control" placeholder="3.5" /></div>
+                    </div>
+                    <div class="form-group"><label class="form-label">Catatan Khusus</label><textarea id="ap-catatan" class="form-control" placeholder="Alergi, riwayat vaksin, dll."></textarea></div>
+                    <button type="submit" class="btn btn-primary btn-block">Simpan Hewan</button>
+                  </form>
+                </div>
+              </div>
+            </div>
+          `;
+          }
+
+          if (type === "patient_detail") {
+            const pet = getPetById(data.petId);
+            if (!pet) return "";
+            const owner = getOwnerById(pet.owner_id);
+            const recs = state.data.records.filter((r) =>
+              eqId(r.pet_id, pet.id),
+            );
+            return `
+            <div class="modal-overlay" data-action="close-modal-bg">
+              <div class="modal-sheet">
+                <div class="sheet-handle"></div>
+                <div class="modal-header"><h3>Detail Pasien: ${esc(pet.nama_hewan)}</h3><button class="modal-close" data-action="close-modal">&times;</button></div>
+                <div class="modal-body">
+                  <div class="card">
+                    <div class="row mb-12">
+                      ${renderAvatar(pet.foto_hewan, "PET_SVG", "avatar-lg", "", false, true)}
+                      <div>
+                        <div class="font-bold">${esc(pet.nama_hewan)} (${esc(pet.spesies)})</div>
+                        <div class="text-xs text-muted">${esc(pet.ras || "-")} • ${esc(pet.jenis_kelamin)} • ${calcAge(pet.tanggal_lahir)} • ${esc(pet.berat_badan)} kg</div>
+                        <div class="text-xs text-muted">Pemilik: ${esc(owner?.nama_lengkap || "-")}</div>
+                      </div>
+                    </div>
+                    <button class="btn btn-primary btn-sm btn-block" data-action="open-med-modal" data-pet-id="${pet.id}">+ Buat Rekam Medis</button>
+                  </div>
+                  <div class="font-bold text-sm mb-8">Riwayat Medis (${recs.length})</div>
+                  ${
+                    recs.length
+                      ? recs
+                          .map(
+                            (r) => `
+                    <div class="card card-tight">
+                      <div class="row-between mb-8"><span class="font-bold text-sm">${esc(r.diagnosis)}</span><span class="text-xs text-muted">${fmtDateId(r.tanggal_periksa)}</span></div>
+                      ${r.tindakan_vaksin ? `<div class="text-xs mb-8"><b>Tindakan:</b> ${esc(r.tindakan_vaksin)}</div>` : ""}
+                      ${r.resep_obat ? `<div class="text-xs mb-8"><b>Resep:</b> ${esc(r.resep_obat)}</div>` : ""}
+                      ${r.rekomendasi_tindak_lanjut ? `<div class="text-xs text-muted"><b>Tindak Lanjut:</b> ${esc(r.rekomendasi_tindak_lanjut)}</div>` : ""}
+                    </div>
+                  `,
+                          )
+                          .join("")
+                      : `<div class="empty-state">Belum ada rekam medis.</div>`
+                  }
+                </div>
+              </div>
+            </div>
+          `;
+          }
+
+          if (type === "med_modal") {
+            const pet = getPetById(data.petId);
+            const today = new Date().toISOString().slice(0, 10);
+            return `
+            <div class="modal-overlay" data-action="close-modal-bg">
+              <div class="modal-sheet">
+                <div class="sheet-handle"></div>
+                <div class="modal-header"><h3>Buat Rekam Medis</h3><button class="modal-close" data-action="close-modal">&times;</button></div>
+                <div class="modal-body">
+                  <div class="text-xs text-muted mb-12">Pasien: <b>${esc(pet?.nama_hewan || "-")}</b> (${esc(pet?.spesies || "-")})</div>
+                  <form id="med-record-form" data-pet-id="${data.petId}" data-apt-id="${data.aptId || ""}">
+                    <div class="grid-2">
+                      <div class="form-group"><label class="form-label">Tanggal Periksa</label><input type="date" id="mr-tgl" class="form-control" value="${today}" required /></div>
+                      <div class="form-group"><label class="form-label">Jadwal Kontrol</label><input type="date" id="mr-kontrol" class="form-control" /></div>
+                    </div>
+                    <div class="form-group"><label class="form-label">Diagnosis</label><input id="mr-diag" class="form-control" placeholder="Contoh: Dehidrasi ringan" required /></div>
+                    <div class="form-group"><label class="form-label">Tindakan / Vaksinasi</label><input id="mr-tindakan" class="form-control" placeholder="Pemeriksaan fisik / Vaksin F3" /></div>
+                    <div class="form-group"><label class="form-label">Resep Obat</label><textarea id="mr-resep" class="form-control" placeholder="Dosis & aturan pakai..."></textarea></div>
+                    <div class="form-group"><label class="form-label">Rekomendasi Tindak Lanjut</label><textarea id="mr-rekom" class="form-control" placeholder="Saran perawatan di rumah..."></textarea></div>
+                    <button type="submit" class="btn btn-primary btn-block">Simpan Rekam Medis</button>
+                  </form>
+                </div>
+              </div>
+            </div>
+          `;
+          }
+
+          if (type === "chat") {
+            const apt = state.data.appointments.find((a) =>
+              eqId(a.id, data.aptId),
+            );
+            if (!apt) return "";
+            ui.activeChatAptId = apt.id;
+            const isVet = state.currentUser.role === "vet";
+            const vet = getVetById(apt.vet_id);
+            const owner = getOwnerById(apt.owner_id);
+            const pet = getPetById(apt.pet_id);
+            const msgs = state.data.messages.filter((m) =>
+              eqId(m.appointment_id, apt.id),
+            );
+
+            return `
+            <div class="modal-overlay">
+              <div class="modal-sheet full-sheet">
+                <div class="modal-header" style="background:var(--navy); color:var(--white); border:none;">
+                  <div class="row">
+                    ${
+                      isVet
+                        ? renderAvatar(
+                            owner?.foto_profil,
+                            getInitials(owner?.nama_lengkap),
+                            "avatar-sm",
+                          )
+                        : renderAvatar(
+                            vet?.foto_profil,
+                            getInitials(vet?.nama_lengkap),
+                            "avatar-sm",
+                            "avatar-navy",
+                            true,
+                          )
+                    }
+                    <div>
+                      <h3 style="color:var(--white);">${isVet ? esc(owner?.nama_lengkap || "Pemilik Hewan") : esc(vet?.nama_lengkap || "Mitra Medis")}</h3>
+                      <div class="text-xs" style="color:#B7CCE4;">
+                        ${
+                          isVet
+                            ? `Pasien: ${esc(pet?.nama_hewan || "-")} • ${esc(apt.metode_konsultasi)}`
+                            : `${vet?.nim ? `NIM: ${esc(vet.nim)} • ` : ""}${esc(vet?.universitas || "")} • ${esc(apt.metode_konsultasi)}`
+                        }
+                      </div>
+                    </div>
+                  </div>
+                  <div class="row" style="gap:6px;">
+                    ${isVet ? `<button class="btn btn-cyan btn-sm" style="padding:6px 9px;font-size:11px;" data-action="open-med-modal" data-pet-id="${apt.pet_id}" data-apt-id="${apt.id}">+ Medis</button>` : ""}
+                    <button class="modal-close" style="background:rgba(255,255,255,0.16);color:#fff;" data-action="close-modal">&times;</button>
+                  </div>
+                </div>
+
+                <div class="modal-body" id="chat-scroll">
+                  <div class="chat-list">
+                    ${
+                      msgs.length
+                        ? msgs
+                            .map((m) => {
+                              const isMe = eqId(
+                                m.sender_id,
+                                state.currentUser.id,
+                              );
+                              return `
+                        <div class="chat-bubble ${isMe ? "chat-me" : "chat-other"}">
+                          ${m.lampiran_foto ? `<img src="${esc(m.lampiran_foto)}" class="chat-img" data-action="open-lightbox" data-img="${esc(m.lampiran_foto)}" alt="Lampiran" />` : ""}
+                          ${m.isi_pesan ? `<div>${esc(m.isi_pesan)}</div>` : ""}
+                          <span class="chat-meta">${fmtTimeShort(m.created_at)}</span>
+                        </div>
+                      `;
+                            })
+                            .join("")
+                        : `<div class="empty-state">Mulai percakapan konsultasi di sini.</div>`
+                    }
+                  </div>
+                </div>
+
+                <form id="chat-form" class="chat-input-bar" data-apt-id="${apt.id}">
+                  <button type="button" class="btn btn-outline btn-sm" style="padding:9px;" data-action="trigger-chat-upload" title="Kirim Foto">${ICONS.image}</button>
+                  <input type="text" id="chat-input" class="form-control" placeholder="Tulis pesan konsultasi..." required />
+                  <button type="submit" class="btn btn-primary btn-sm" style="padding:9px 12px;">${ICONS.send}</button>
+                </form>
+              </div>
+            </div>
+          `;
+          }
+
+          if (type === "notifications") {
+            const isOwner = state.currentUser.role === "owner";
+            const myApts = state.data.appointments
+              .filter((a) =>
+                isOwner
+                  ? eqId(a.owner_id, state.currentUser.id)
+                  : eqId(a.vet_id, state.currentUser.id),
+              )
+              .slice(0, 8);
+
+            return `
+            <div class="modal-overlay" data-action="close-modal-bg">
+              <div class="modal-sheet">
+                <div class="sheet-handle"></div>
+                <div class="modal-header"><h3>Notifikasi</h3><button class="modal-close" data-action="close-modal">&times;</button></div>
+                <div class="modal-body">
+                  ${
+                    myApts.length
+                      ? myApts
+                          .map((a) => {
+                            const pet = getPetById(a.pet_id);
+                            const vet = getVetById(a.vet_id);
+                            const owner = getOwnerById(a.owner_id);
+                            return `
+                      <div class="card card-tight stagger-card">
+                        <div class="row-between mb-8">
+                          <span class="badge ${statusBadgeClass(a.status)}">${esc(a.status)}</span>
+                          <span class="text-xs text-muted">${fmtDateId(a.tanggal_janji)} • ${esc(a.jam_janji)}</span>
+                        </div>
+                        <div class="font-bold text-sm">
+                          ${
+                            isOwner
+                              ? `Konsultasi ${esc(pet?.nama_hewan || "Hewan")} bersama ${esc(vet?.nama_lengkap || "Mitra Medis")}`
+                              : `Permintaan dari ${esc(owner?.nama_lengkap || "Pemilik")} (${esc(pet?.nama_hewan || "Hewan")})`
+                          }
+                        </div>
+                        <div class="text-xs text-muted mt-8">${esc(a.keluhan)}</div>
+                      </div>
+                    `;
+                          })
+                          .join("")
+                      : `<div class="empty-state">Belum ada notifikasi terbaru.</div>`
+                  }
+                </div>
+              </div>
+            </div>
+          `;
+          }
+
+          if (type === "privacy") {
+            return `
+            <div class="modal-overlay" data-action="close-modal-bg">
+              <div class="modal-sheet">
+                <div class="sheet-handle"></div>
+                <div class="modal-header"><h3>Privasi & Keamanan</h3><button class="modal-close" data-action="close-modal">&times;</button></div>
+                <div class="modal-body">
+                  <div class="card">
+                    <div class="font-bold text-sm mb-8">Keamanan Akun & Data Medis</div>
+                    <p class="text-xs text-muted mb-12">Seluruh informasi akun, profil hewan peliharaan, riwayat konsultasi, dan rekam medis Anda dilindungi berdasarkan hak akses peran masing-masing.</p>
+                    <p class="text-xs text-muted">Hanya Pemilik Hewan dan Mitra Medis terkait yang dapat mengakses ruang konsultasi serta catatan kesehatan hewan Anda.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+          }
+
+          if (type === "help") {
+            return `
+            <div class="modal-overlay" data-action="close-modal-bg">
+              <div class="modal-sheet">
+                <div class="sheet-handle"></div>
+                <div class="modal-header"><h3>Pusat Bantuan & Tentang VETLINK</h3><button class="modal-close" data-action="close-modal">&times;</button></div>
+                <div class="modal-body">
+                  <div class="card">
+                    <div class="font-bold text-sm mb-8">VETLINK APP v1.0</div>
+                    <p class="text-xs text-muted mb-12">Connecting Pets to Better Healthcare. Platform layanan kesehatan hewan digital yang menghubungkan pemilik hewan dengan dokter hewan serta mitra akademik kedokteran hewan Indonesia.</p>
+                    <div class="text-xs"><b>Layanan Bantuan:</b> support@vetlink.id</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+          }
+
+          return "";
+        }
+
+        // =========================================================================
+        // 12. EVENT BINDINGS
+        // =========================================================================
+        function bindEvents() {
+          document.querySelectorAll("[data-action]").forEach((el) => {
+            el.onclick = async (e) => {
+              const act = el.dataset.action;
+              if (act === "close-modal-bg" && e.target !== el) return;
+              e.stopPropagation();
+
+              switch (act) {
+                case "auth-mode":
+                  ui.authMode = el.dataset.mode;
+                  render();
+                  break;
+                case "reg-role":
+                  ui.regRole = el.dataset.role;
+                  render();
+                  break;
+                case "nav":
+                  state.activeTab = el.dataset.tab;
+                  render();
+                  syncAllData(true);
+                  break;
+                case "open-notifications":
+                  ui.modal = { type: "notifications", data: {} };
+                  render();
+                  break;
+                case "open-privacy":
+                  ui.modal = { type: "privacy", data: {} };
+                  render();
+                  break;
+                case "open-help":
+                  ui.modal = { type: "help", data: {} };
+                  render();
+                  break;
+                case "toggle-notif-pref":
+                  ui.notifEnabled = !ui.notifEnabled;
+                  localStorage.setItem(NOTIF_PREF_KEY, String(ui.notifEnabled));
+                  showToast(
+                    ui.notifEnabled
+                      ? "Notifikasi diaktifkan."
+                      : "Notifikasi dinonaktifkan.",
+                  );
+                  render();
+                  break;
+                case "logout":
+                  stopChatPolling();
+                  state.currentUser = null;
+                  ui.modal = null;
+                  localStorage.removeItem(SESSION_KEY);
+                  render();
+                  break;
+                case "close-modal":
+                case "close-modal-bg":
+                  stopChatPolling();
+                  ui.modal = null;
+                  ui.tempPetPhoto = null;
+                  render();
+                  break;
+                case "open-lightbox":
+                  ui.lightboxImg = el.dataset.img;
+                  render();
+                  break;
+                case "close-lightbox":
+                  ui.lightboxImg = null;
+                  render();
+                  break;
+                case "doc-chip":
+                  ui.docChip = el.dataset.val;
+                  render();
+                  break;
+                case "booking-filter":
+                  ui.bookingFilter = el.dataset.val;
+                  render();
+                  break;
+                case "vet-apt-filter":
+                  ui.vetAptFilter = el.dataset.val;
+                  render();
+                  break;
+                case "goto-pet":
+                  ui.selectedPetId = el.dataset.petId;
+                  state.activeTab = "health";
+                  render();
+                  break;
+                case "select-pet":
+                  ui.selectedPetId = el.dataset.petId;
+                  render();
+                  break;
+                case "open-vet-detail":
+                  ui.modal = {
+                    type: "vet_detail",
+                    data: { vetId: el.dataset.vetId },
+                  };
+                  render();
+                  break;
+                case "open-add-pet":
+                  ui.tempPetPhoto = null;
+                  ui.modal = { type: "add_pet", data: {} };
+                  render();
+                  break;
+                case "open-patient-detail":
+                  ui.modal = {
+                    type: "patient_detail",
+                    data: { petId: el.dataset.petId },
+                  };
+                  render();
+                  break;
+                case "open-med-modal":
+                  stopChatPolling();
+                  ui.modal = {
+                    type: "med_modal",
+                    data: {
+                      petId: el.dataset.petId,
+                      aptId: el.dataset.aptId || "",
+                    },
+                  };
+                  render();
+                  break;
+                case "open-booking-modal": {
+                  const myPets = state.data.pets.filter((p) =>
+                    eqId(p.owner_id, state.currentUser.id),
+                  );
+                  if (!myPets.length) {
+                    showToast("Tambahkan profil hewan terlebih dahulu.", true);
+                    ui.modal = { type: "add_pet", data: {} };
+                    render();
+                    return;
+                  }
+                  ui.modal = {
+                    type: "booking_modal",
+                    data: { vetId: el.dataset.vetId || "" },
+                  };
+                  render();
+                  break;
+                }
+                case "open-chat":
+                  ui.modal = {
+                    type: "chat",
+                    data: { aptId: el.dataset.aptId },
+                  };
+                  render();
+                  setTimeout(() => {
+                    const sc = document.getElementById("chat-scroll");
+                    if (sc) sc.scrollTop = sc.scrollHeight;
+                  }, 50);
+                  startChatPolling();
+                  break;
+                case "update-apt-status": {
+                  const res = await apiRequest("update_booking_status", {
+                    id: el.dataset.aptId,
+                    status: el.dataset.status,
+                  });
+                  if (res.status === "success") {
+                    showToast(`Status janji temu: ${el.dataset.status}`);
+                    await syncAllData(true);
+                  } else {
+                    showToast(res.message || "Gagal memperbarui status.", true);
+                  }
+                  break;
+                }
+                case "toggle-schedule-slot": {
+                  const input = document.getElementById("vs-jadwal");
+                  if (!input) return;
+                  const time = el.dataset.time;
+                  const current = parseSlotsFromSchedule(input.value);
+                  const next = current.includes(time)
+                    ? current.filter((t) => t !== time)
+                    : [...current, time].sort();
+                  const prefix = input.value.includes(":")
+                    ? input.value.split(":")[0]
+                    : "Senin-Jumat";
+                  const dayPart =
+                    prefix.replace(/\d+$/, "").trim() || "Senin-Jumat";
+                  input.value = `${dayPart}: ${next.join(", ")}`;
+                  el.classList.toggle("active");
+                  break;
+                }
+                case "trigger-profile-upload":
+                  document.getElementById("upload-profile-photo").click();
+                  break;
+                case "trigger-pet-upload":
+                  document.getElementById("upload-pet-photo").click();
+                  break;
+                case "trigger-chat-upload":
+                  document.getElementById("upload-chat-photo").click();
+                  break;
+              }
+            };
+          });
+
+          // Login Form
+          const loginForm = document.getElementById("login-form");
+          if (loginForm) {
+            loginForm.onsubmit = async (e) => {
+              e.preventDefault();
+              ui.authLoading = true;
+              render();
+              const res = await apiRequest("login", {
+                email: document.getElementById("login-email").value.trim(),
+                password: document.getElementById("login-password").value,
+              });
+              ui.authLoading = false;
+              if (res.status === "success" && res.user) {
+                state.currentUser = res.user;
+                state.activeTab =
+                  res.user.role === "vet" ? "dashboard" : "home";
+                localStorage.setItem(SESSION_KEY, JSON.stringify(res.user));
+                await syncAllData(true);
+                showToast(`Selamat datang, ${res.user.nama_lengkap}!`);
+              } else {
+                showToast(res.message || "Login gagal.", true);
+                render();
+              }
+            };
+          }
+
+          function showToast(pesan, tipe = "info") {
+            const existing = document.getElementById("vetlink-toast");
+            if (existing) existing.remove();
+
+            const toast = document.createElement("div");
+            toast.id = "vetlink-toast";
+            toast.textContent = pesan;
+            toast.style.cssText = `
+        position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+        background: ${tipe === "error" ? "#DC2626" : tipe === "success" ? "#059669" : "#102846"};
+        color: #fff; padding: 12px 20px; border-radius: 12px; font-size: 13px;
+        font-weight: 600; z-index: 99999; box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+        max-width: 90%; text-align: center;
+    `;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 3500);
+          }
+
+          // Register Form
+          const regForm = document.getElementById("register-form");
+          if (regForm) {
+            regForm.onsubmit = async (e) => {
+              e.preventDefault();
+
+              // 1. Ambil SEMUA nilai form terlebih dahulu sebelum render()
+              const payload = {
+                role: ui.regRole,
+                nama_lengkap: document.getElementById("reg-nama").value.trim(),
+                email: document.getElementById("reg-email").value.trim(),
+                no_telepon: document.getElementById("reg-telp").value.trim(),
+                password: document.getElementById("reg-pass").value,
+              };
+              if (ui.regRole === "vet") {
+                payload.nim = document.getElementById("reg-nim").value.trim();
+                payload.universitas = document
+                  .getElementById("reg-univ")
+                  .value.trim();
+                payload.status_akademik =
+                  document.getElementById("reg-status").value;
+                payload.spesialisasi = document
+                  .getElementById("reg-spec")
+                  .value.trim();
+                payload.nama_klinik = document
+                  .getElementById("reg-klinik")
+                  .value.trim();
+                payload.biaya_konsultasi =
+                  Number(document.getElementById("reg-biaya").value) || 0;
+                payload.jadwal_praktik = document
+                  .getElementById("reg-jadwal")
+                  .value.trim();
+              }
+
+              // 2. Baru jalankan loading & render() setelah payload lengkap
+              ui.authLoading = true;
+              render();
+
+              // ... biarkan sisa kode fetch/apiRequest di bawahnya tetap sama
+              const res = await apiRequest("register", payload);
+              ui.authLoading = false;
+              if (res.status === "success" && res.user) {
+                state.currentUser = res.user;
+                state.activeTab =
+                  res.user.role === "vet" ? "dashboard" : "home";
+                localStorage.setItem(SESSION_KEY, JSON.stringify(res.user));
+                await syncAllData(true);
+                showToast("Akun berhasil dibuat!");
+              } else {
+                showToast(res.message || "Pendaftaran gagal.", true);
+                render();
+              }
+            };
+          }
+
+          // Home Search
+          const homeSearch = document.getElementById("home-search-form");
+          if (homeSearch) {
+            homeSearch.onsubmit = (e) => {
+              e.preventDefault();
+              ui.docSearch = document
+                .getElementById("home-search-input")
+                .value.trim();
+              state.activeTab = "doctors";
+              render();
+            };
+          }
+
+          // Doctor Search
+          const docSearch = document.getElementById("doc-search-input");
+          if (docSearch) {
+            docSearch.oninput = (e) => {
+              ui.docSearch = e.target.value;
+              render();
+              const inp = document.getElementById("doc-search-input");
+              if (inp) {
+                inp.focus();
+                inp.setSelectionRange(inp.value.length, inp.value.length);
+              }
+            };
+          }
+
+          // Booking Vet Select Change
+          const bkVet = document.getElementById("bk-vet");
+          if (bkVet) {
+            bkVet.onchange = (e) => {
+              ui.modal = {
+                type: "booking_modal",
+                data: { vetId: e.target.value },
+              };
+              render();
+            };
+          }
+
+          // Booking Submit
+          const bookingForm = document.getElementById("booking-form");
+          if (bookingForm) {
+            bookingForm.onsubmit = async (e) => {
+              e.preventDefault();
+              const vetId = document.getElementById("bk-vet").value;
+              const vet = getVetById(vetId);
+              const res = await apiRequest("create_booking", {
+                owner_id: state.currentUser.id,
+                vet_id: vetId,
+                pet_id: document.getElementById("bk-pet").value,
+                metode_konsultasi: document.getElementById("bk-method").value,
+                tanggal_janji: document.getElementById("bk-date").value,
+                jam_janji: document.getElementById("bk-time").value,
+                keluhan: document.getElementById("bk-keluhan").value.trim(),
+                biaya: Number(vet?.biaya_konsultasi) || 0,
+              });
+              if (res.status === "success") {
+                ui.modal = null;
+                state.activeTab = "booking";
+                ui.bookingFilter = "Semua";
+                showToast("Permintaan booking berhasil dikirim!");
+                await syncAllData(true);
+              } else {
+                showToast(res.message || "Gagal membuat booking.", true);
+              }
+            };
+          }
+
+          // Add Pet Submit
+          const addPetForm = document.getElementById("add-pet-form");
+          if (addPetForm) {
+            addPetForm.onsubmit = async (e) => {
+              e.preventDefault();
+              const res = await apiRequest("add_pet", {
+                owner_id: state.currentUser.id,
+                nama_hewan: document.getElementById("ap-nama").value.trim(),
+                spesies: document.getElementById("ap-spesies").value.trim(),
+                ras: document.getElementById("ap-ras").value.trim(),
+                jenis_kelamin: document.getElementById("ap-jk").value,
+                tanggal_lahir: document.getElementById("ap-tgl").value || null,
+                berat_badan: document.getElementById("ap-berat").value || 0,
+                foto_hewan: ui.tempPetPhoto || null,
+                catatan_khusus: document
+                  .getElementById("ap-catatan")
+                  .value.trim(),
+              });
+              if (res.status === "success") {
+                ui.selectedPetId = res.id;
+                ui.modal = null;
+                ui.tempPetPhoto = null;
+                showToast("Hewan peliharaan berhasil ditambahkan!");
+                await syncAllData(true);
+              } else {
+                showToast(res.message || "Gagal menambahkan hewan.", true);
+              }
+            };
+          }
+
+          // Medical Record Submit
+          const medForm = document.getElementById("med-record-form");
+          if (medForm) {
+            medForm.onsubmit = async (e) => {
+              e.preventDefault();
+              const res = await apiRequest("add_medical_record", {
+                appointment_id: medForm.dataset.aptId || null,
+                pet_id: medForm.dataset.petId,
+                vet_id: state.currentUser.id,
+                tanggal_periksa: document.getElementById("mr-tgl").value,
+                diagnosis: document.getElementById("mr-diag").value.trim(),
+                tindakan_vaksin: document
+                  .getElementById("mr-tindakan")
+                  .value.trim(),
+                resep_obat: document.getElementById("mr-resep").value.trim(),
+                rekomendasi_tindak_lanjut: document
+                  .getElementById("mr-rekom")
+                  .value.trim(),
+                jadwal_kontrol:
+                  document.getElementById("mr-kontrol").value || null,
+              });
+              if (res.status === "success") {
+                ui.modal = null;
+                showToast("Rekam medis berhasil disimpan!");
+                await syncAllData(true);
+              } else {
+                showToast(res.message || "Gagal menyimpan rekam medis.", true);
+              }
+            };
+          }
+
+          // Owner Profile Submit
+          const ownerProfForm = document.getElementById("owner-profile-form");
+          if (ownerProfForm) {
+            ownerProfForm.onsubmit = async (e) => {
+              e.preventDefault();
+              const u = state.currentUser;
+              const res = await apiRequest("update_profile", {
+                id: u.id,
+                nama_lengkap: document.getElementById("op-nama").value.trim(),
+                no_telepon: document.getElementById("op-telp").value.trim(),
+                foto_profil: null,
+              });
+              if (res.status === "success") {
+                showToast("Profil berhasil diperbarui!");
+                await syncAllData(true);
+              } else {
+                showToast(res.message || "Gagal menyimpan profil.", true);
+              }
+            };
+          }
+
+          // Vet Profile Submit
+          const vetProfForm = document.getElementById("vet-profile-form");
+          if (vetProfForm) {
+            vetProfForm.onsubmit = async (e) => {
+              e.preventDefault();
+              const u = state.currentUser;
+              const res = await apiRequest("update_profile", {
+                id: u.id,
+                nama_lengkap: document.getElementById("vp-nama").value.trim(),
+                no_telepon: document.getElementById("vp-telp").value.trim(),
+                foto_profil: null,
+                nim: document.getElementById("vp-nim").value.trim(),
+                universitas: document.getElementById("vp-univ").value.trim(),
+                status_akademik: document.getElementById("vp-status").value,
+                spesialisasi: document.getElementById("vp-spec").value.trim(),
+                nama_klinik: document.getElementById("vp-klinik").value.trim(),
+                biaya_konsultasi:
+                  Number(document.getElementById("vp-biaya").value) || 0,
+                jadwal_praktik: document
+                  .getElementById("vp-jadwal")
+                  .value.trim(),
+              });
+              if (res.status === "success") {
+                showToast("Profil mitra berhasil diperbarui!");
+                await syncAllData(true);
+              } else {
+                showToast(res.message || "Gagal memperbarui profil.", true);
+              }
+            };
+          }
+
+          // Vet Schedule Submit
+          const vetSchedForm = document.getElementById("vet-schedule-form");
+          if (vetSchedForm) {
+            vetSchedForm.onsubmit = async (e) => {
+              e.preventDefault();
+              const u = state.currentUser;
+              const res = await apiRequest("update_profile", {
+                id: u.id,
+                nama_lengkap: u.nama_lengkap,
+                no_telepon: u.no_telepon,
+                foto_profil: null,
+                nim: u.nim,
+                universitas: u.universitas,
+                status_akademik: u.status_akademik,
+                spesialisasi: u.spesialisasi,
+                nama_klinik: document.getElementById("vs-klinik").value.trim(),
+                biaya_konsultasi:
+                  Number(document.getElementById("vs-biaya").value) || 0,
+                jadwal_praktik: document
+                  .getElementById("vs-jadwal")
+                  .value.trim(),
+              });
+              if (res.status === "success") {
+                showToast("Jadwal praktik tersimpan!");
+                await syncAllData(true);
+              } else {
+                showToast(res.message || "Gagal menyimpan jadwal.", true);
+              }
+            };
+          }
+
+          // Chat Send Text
+          const chatForm = document.getElementById("chat-form");
+          if (chatForm) {
+            chatForm.onsubmit = async (e) => {
+              e.preventDefault();
+              const inp = document.getElementById("chat-input");
+              const text = inp.value.trim();
+              if (!text) return;
+              inp.value = "";
+              await sendChatPayload(chatForm.dataset.aptId, text, null);
+            };
+          }
+        }
+
+        async function sendChatPayload(aptId, text, base64Img) {
+          const apt = state.data.appointments.find((a) => eqId(a.id, aptId));
+          if (!apt) return;
+          const receiverId = eqId(state.currentUser.id, apt.owner_id)
+            ? apt.vet_id
+            : apt.owner_id;
+          const res = await apiRequest("send_message", {
+            appointment_id: apt.id,
+            sender_id: state.currentUser.id,
+            receiver_id: receiverId,
+            isi_pesan: text || "",
+            lampiran_foto: base64Img || null,
+          });
+          if (res.status === "success") {
+            await syncAllData(true);
+            const sc = document.getElementById("chat-scroll");
+            if (sc) sc.scrollTop = sc.scrollHeight;
+          } else {
+            showToast(res.message || "Gagal mengirim pesan.", true);
+          }
+        }
+
+        // =========================================================================
+        // 13. FILE UPLOAD HANDLERS (CANVAS COMPRESSION -> API PHP)
+        // =========================================================================
+        function showToast(msg, isError = false) {
+          const old = document.getElementById("vl-toast");
+          if (old) old.remove();
+          const el = document.createElement("div");
+          el.id = "vl-toast";
+          el.textContent = msg;
+          el.style.cssText = `
+        position: fixed; bottom: 84px; left: 50%; transform: translateX(-50%);
+        background: ${isError ? "#dc2626" : "#0f172a"}; color: #fff;
+        padding: 10px 18px; border-radius: 999px; font-size: 13px;
+        font-weight: 500; z-index: 99999; box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+        max-width: 90%; text-align: center;
+    `;
+          document.body.appendChild(el);
+          setTimeout(() => el.remove(), 3000);
+        }
+
+        function getVetById(id) {
+          return (state.data?.vets || []).find((v) => eqId(v.id, id)) || null;
+        }
+
+        function initFileUploads() {
+          document
+            .getElementById("upload-profile-photo")
+            .addEventListener("change", async (e) => {
+              const file = e.target.files[0];
+              e.target.value = "";
+              if (!file || !state.currentUser) return;
+              try {
+                const base64 = await compressImageToBase64(
+                  file,
+                  400,
+                  0.8,
+                  true,
+                );
+                const u = state.currentUser;
+                const res = await apiRequest("update_profile", {
+                  id: u.id,
+                  nama_lengkap: u.nama_lengkap,
+                  no_telepon: u.no_telepon,
+                  foto_profil: base64,
+                  nim: u.nim,
+                  universitas: u.universitas,
+                  status_akademik: u.status_akademik,
+                  spesialisasi: u.spesialisasi,
+                  nama_klinik: u.nama_klinik,
+                  biaya_konsultasi: u.biaya_konsultasi,
+                  jadwal_praktik: u.jadwal_praktik,
+                });
+                if (res.status === "success") {
+                  showToast("Foto profil berhasil diunggah!");
+                  await syncAllData(true);
+                } else {
+                  showToast(
+                    res.message || "Gagal mengunggah foto profil.",
+                    true,
+                  );
+                }
+              } catch (err) {
+                showToast(err.message, true);
+              }
+            });
+
+          document
+            .getElementById("upload-pet-photo")
+            .addEventListener("change", async (e) => {
+              const file = e.target.files[0];
+              e.target.value = "";
+              if (!file) return;
+              try {
+                ui.tempPetPhoto = await compressImageToBase64(
+                  file,
+                  420,
+                  0.8,
+                  true,
+                );
+                showToast("Foto hewan siap disimpan.");
+                render();
+              } catch (err) {
+                showToast(err.message, true);
+              }
+            });
+
+          document
+            .getElementById("upload-chat-photo")
+            .addEventListener("change", async (e) => {
+              const file = e.target.files[0];
+              e.target.value = "";
+              if (!file || !ui.activeChatAptId) return;
+              try {
+                const base64 = await compressImageToBase64(
+                  file,
+                  540,
+                  0.8,
+                  false,
+                );
+                await sendChatPayload(ui.activeChatAptId, "", base64);
+                showToast("Foto terkirim ke ruang konsultasi.");
+              } catch (err) {
+                showToast(err.message, true);
+              }
+            });
+        }
+
+        // =========================================================================
+        // 14. INISIALISASI APLIKASI
+        // =========================================================================
+        window.addEventListener("DOMContentLoaded", async () => {
+          initFileUploads();
+
+          try {
+            const saved = localStorage.getItem(SESSION_KEY);
+            if (saved) {
+              state.currentUser = JSON.parse(saved);
+              state.activeTab =
+                state.currentUser.role === "vet" ? "dashboard" : "home";
+            }
+          } catch (e) {
+            localStorage.removeItem(SESSION_KEY);
+          }
+
+          await syncAllData(true);
+
+          setTimeout(() => {
+            const splash = document.getElementById("splash");
+            if (splash) splash.classList.add("hide");
+          }, 1200);
+        });
+      })();
+    </script>
+  </body>
+</html>
