@@ -4376,6 +4376,56 @@
           return (state.data?.vets || []).find((v) => eqId(v.id, id)) || null;
         }
 
+        function compressImageToBase64(
+          file,
+          maxSize = 420,
+          quality = 0.8,
+          isSquare = false,
+        ) {
+          return new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onerror = () =>
+              reject(new Error("Gagal membaca file gambar."));
+            reader.onload = (e) => {
+              const img = new Image();
+              img.onerror = () =>
+                reject(new Error("File bukan gambar yang valid."));
+              img.onload = () => {
+                const canvas = document.createElement("canvas");
+                const ctx = canvas.getContext("2d");
+
+                if (isSquare) {
+                  const side = Math.min(img.width, img.height);
+                  const sx = (img.width - side) / 2;
+                  const sy = (img.height - side) / 2;
+                  const size = Math.min(side, maxSize);
+                  canvas.width = size;
+                  canvas.height = size;
+                  ctx.drawImage(img, sx, sy, side, side, 0, 0, size, size);
+                } else {
+                  let { width, height } = img;
+                  if (width > maxSize || height > maxSize) {
+                    if (width > height) {
+                      height = Math.round((height * maxSize) / width);
+                      width = maxSize;
+                    } else {
+                      width = Math.round((width * maxSize) / height);
+                      height = maxSize;
+                    }
+                  }
+                  canvas.width = width;
+                  canvas.height = height;
+                  ctx.drawImage(img, 0, 0, width, height);
+                }
+
+                resolve(canvas.toDataURL("image/jpeg", quality));
+              };
+              img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+          });
+        }
+
         function initFileUploads() {
           document
             .getElementById("upload-profile-photo")
