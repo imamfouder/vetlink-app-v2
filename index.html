@@ -4010,11 +4010,18 @@
           if (loginForm) {
             loginForm.onsubmit = async (e) => {
               e.preventDefault();
+
+              // 1. Ambil nilai email & password DULU sebelum render()
+              const email = document.getElementById("login-email").value.trim();
+              const password = document.getElementById("login-password").value;
+
+              // 2. Baru tampilkan status loading & panggil render()
               ui.authLoading = true;
               render();
+
               const res = await apiRequest("login", {
-                email: document.getElementById("login-email").value.trim(),
-                password: document.getElementById("login-password").value,
+                email,
+                password,
               });
               ui.authLoading = false;
               if (res.status === "success" && res.user) {
